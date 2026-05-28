@@ -1,4 +1,4 @@
-package com.brainstorm.vet_volante
+package br.vet.volante.app
 
 import io.flutter.embedding.android.FlutterActivity
 
