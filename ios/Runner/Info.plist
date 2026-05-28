@@ -66,5 +66,11 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>O VetVolante precisa acessar sua galeria para anexar fotos de exames e documentos aos prontuários dos pacientes.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>O VetVolante precisa salvar imagens na sua galeria.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>O VetVolante precisa acessar a câmera para fotografar exames e documentos dos pacientes.</string>
 </dict>
 </plist>
