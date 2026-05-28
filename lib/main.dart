@@ -5,12 +5,15 @@ import 'package:provider/provider.dart';
 import 'core/database/app_database.dart';
 import 'core/database/medicamentos_seed.dart';
 import 'core/router/app_router.dart';
+import 'core/services/vet_perfil_service.dart';
 import 'core/theme/app_theme.dart';
 import 'data/repositories/agendamento_repository.dart';
 import 'data/repositories/cliente_repository.dart';
+import 'data/repositories/exame_repository.dart';
 import 'data/repositories/medicamento_repository.dart';
 import 'data/repositories/pet_repository.dart';
 import 'data/repositories/prontuario_repository.dart';
+import 'data/repositories/receituario_repository.dart';
 import 'features/agenda/viewmodels/agenda_view_model.dart';
 import 'features/clientes/viewmodels/clientes_view_model.dart';
 import 'features/dosagens/viewmodels/dosagem_view_model.dart';
@@ -50,6 +53,13 @@ class VetVolanteApp extends StatelessWidget {
         Provider<IMedicamentoRepository>(
           create: (_) => MedicamentoRepository(db),
         ),
+        Provider<IExameRepository>(
+          create: (_) => ExameRepository(db),
+        ),
+        Provider<IReceituarioRepository>(
+          create: (_) => ReceituarioRepository(db),
+        ),
+        ChangeNotifierProvider(create: (_) => VetPerfilService()),
 
         // ViewModels
         ChangeNotifierProvider(
@@ -77,3 +87,4 @@ class VetVolanteApp extends StatelessWidget {
     );
   }
 }
+

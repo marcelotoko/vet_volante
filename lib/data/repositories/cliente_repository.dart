@@ -5,6 +5,7 @@ import '../../core/database/app_database.dart';
 abstract interface class IClienteRepository {
   Stream<List<ClientesTableData>> watchAll();
   Future<List<ClientesTableData>> fetchByBairro(String bairro);
+  Future<ClientesTableData?> fetchById(int id);
   Future<int> insert(ClientesTableCompanion data);
   Future<void> update(ClientesTableCompanion data);
   Future<void> delete(int id);
@@ -27,6 +28,11 @@ class ClienteRepository implements IClienteRepository {
             ..where((t) => t.bairro.equals(bairro))
             ..orderBy([(t) => OrderingTerm.asc(t.nome)]))
           .get();
+
+  @override
+  Future<ClientesTableData?> fetchById(int id) =>
+      (_db.select(_db.clientesTable)..where((t) => t.id.equals(id)))
+          .getSingleOrNull();
 
   @override
   Future<int> insert(ClientesTableCompanion data) =>

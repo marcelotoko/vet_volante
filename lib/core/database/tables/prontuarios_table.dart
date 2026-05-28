@@ -38,5 +38,9 @@ class ProntuariosTable extends Table {
   IntColumn get retornoEmDias => integer().nullable()();
   TextColumn get observacoes => text().nullable()();
 
+  // Added in schema v2
+  RealColumn get peso => real().nullable()();
+  TextColumn get vacinasAplicadas => text().nullable()();
+
   DateTimeColumn get criadoEm => dateTime().withDefault(currentDateAndTime)();
 }

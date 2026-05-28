@@ -10,9 +10,21 @@ class MainShell extends StatelessWidget {
   final Widget child;
 
   static const _tabs = [
-    (icon: Icons.calendar_today_outlined, label: 'Agenda', route: AppRoutes.agenda),
-    (icon: Icons.people_outline, label: 'Clientes', route: AppRoutes.clientes),
-    (icon: Icons.medication_outlined, label: 'Dosagens', route: AppRoutes.dosagens),
+    (
+      icon: Icons.calendar_today_outlined,
+      label: 'Agenda',
+      route: AppRoutes.agenda,
+    ),
+    (
+      icon: Icons.people_outline,
+      label: 'Clientes',
+      route: AppRoutes.clientes,
+    ),
+    (
+      icon: Icons.medication_outlined,
+      label: 'Dosagens',
+      route: AppRoutes.dosagens,
+    ),
   ];
 
   @override
@@ -24,16 +36,22 @@ class MainShell extends StatelessWidget {
       body: child,
       bottomNavigationBar: NavigationBar(
         selectedIndex: currentIndex < 0 ? 0 : currentIndex,
-        onDestinationSelected: (index) =>
-            context.go(_tabs[index].route),
-        destinations: _tabs
-            .map(
-              (t) => NavigationDestination(
-                icon: Icon(t.icon),
-                label: t.label,
-              ),
-            )
-            .toList(),
+        onDestinationSelected: (index) {
+          if (index < _tabs.length) {
+            context.go(_tabs[index].route);
+          } else {
+            context.push(AppRoutes.configuracoes);
+          }
+        },
+        destinations: [
+          ..._tabs.map(
+            (t) => NavigationDestination(icon: Icon(t.icon), label: t.label),
+          ),
+          const NavigationDestination(
+            icon: Icon(Icons.settings_outlined),
+            label: 'Config',
+          ),
+        ],
       ),
     );
   }

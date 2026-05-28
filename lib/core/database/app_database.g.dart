@@ -2079,6 +2079,26 @@ class $ProntuariosTableTable extends ProntuariosTable
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _pesoMeta = const VerificationMeta('peso');
+  @override
+  late final GeneratedColumn<double> peso = GeneratedColumn<double>(
+    'peso',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _vacinasAplicadasMeta = const VerificationMeta(
+    'vacinasAplicadas',
+  );
+  @override
+  late final GeneratedColumn<String> vacinasAplicadas = GeneratedColumn<String>(
+    'vacinas_aplicadas',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _criadoEmMeta = const VerificationMeta(
     'criadoEm',
   );
@@ -2114,6 +2134,8 @@ class $ProntuariosTableTable extends ProntuariosTable
     examesSolicitados,
     retornoEmDias,
     observacoes,
+    peso,
+    vacinasAplicadas,
     criadoEm,
   ];
   @override
@@ -2299,6 +2321,21 @@ class $ProntuariosTableTable extends ProntuariosTable
         ),
       );
     }
+    if (data.containsKey('peso')) {
+      context.handle(
+        _pesoMeta,
+        peso.isAcceptableOrUnknown(data['peso']!, _pesoMeta),
+      );
+    }
+    if (data.containsKey('vacinas_aplicadas')) {
+      context.handle(
+        _vacinasAplicadasMeta,
+        vacinasAplicadas.isAcceptableOrUnknown(
+          data['vacinas_aplicadas']!,
+          _vacinasAplicadasMeta,
+        ),
+      );
+    }
     if (data.containsKey('criado_em')) {
       context.handle(
         _criadoEmMeta,
@@ -2398,6 +2435,14 @@ class $ProntuariosTableTable extends ProntuariosTable
         DriftSqlType.string,
         data['${effectivePrefix}observacoes'],
       ),
+      peso: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}peso'],
+      ),
+      vacinasAplicadas: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}vacinas_aplicadas'],
+      ),
       criadoEm: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}criado_em'],
@@ -2434,6 +2479,8 @@ class ProntuariosTableData extends DataClass
   final String? examesSolicitados;
   final int? retornoEmDias;
   final String? observacoes;
+  final double? peso;
+  final String? vacinasAplicadas;
   final DateTime criadoEm;
   const ProntuariosTableData({
     required this.id,
@@ -2457,6 +2504,8 @@ class ProntuariosTableData extends DataClass
     this.examesSolicitados,
     this.retornoEmDias,
     this.observacoes,
+    this.peso,
+    this.vacinasAplicadas,
     required this.criadoEm,
   });
   @override
@@ -2516,6 +2565,12 @@ class ProntuariosTableData extends DataClass
     }
     if (!nullToAbsent || observacoes != null) {
       map['observacoes'] = Variable<String>(observacoes);
+    }
+    if (!nullToAbsent || peso != null) {
+      map['peso'] = Variable<double>(peso);
+    }
+    if (!nullToAbsent || vacinasAplicadas != null) {
+      map['vacinas_aplicadas'] = Variable<String>(vacinasAplicadas);
     }
     map['criado_em'] = Variable<DateTime>(criadoEm);
     return map;
@@ -2578,6 +2633,10 @@ class ProntuariosTableData extends DataClass
       observacoes: observacoes == null && nullToAbsent
           ? const Value.absent()
           : Value(observacoes),
+      peso: peso == null && nullToAbsent ? const Value.absent() : Value(peso),
+      vacinasAplicadas: vacinasAplicadas == null && nullToAbsent
+          ? const Value.absent()
+          : Value(vacinasAplicadas),
       criadoEm: Value(criadoEm),
     );
   }
@@ -2619,6 +2678,8 @@ class ProntuariosTableData extends DataClass
       ),
       retornoEmDias: serializer.fromJson<int?>(json['retornoEmDias']),
       observacoes: serializer.fromJson<String?>(json['observacoes']),
+      peso: serializer.fromJson<double?>(json['peso']),
+      vacinasAplicadas: serializer.fromJson<String?>(json['vacinasAplicadas']),
       criadoEm: serializer.fromJson<DateTime>(json['criadoEm']),
     );
   }
@@ -2649,6 +2710,8 @@ class ProntuariosTableData extends DataClass
       'examesSolicitados': serializer.toJson<String?>(examesSolicitados),
       'retornoEmDias': serializer.toJson<int?>(retornoEmDias),
       'observacoes': serializer.toJson<String?>(observacoes),
+      'peso': serializer.toJson<double?>(peso),
+      'vacinasAplicadas': serializer.toJson<String?>(vacinasAplicadas),
       'criadoEm': serializer.toJson<DateTime>(criadoEm),
     };
   }
@@ -2675,6 +2738,8 @@ class ProntuariosTableData extends DataClass
     Value<String?> examesSolicitados = const Value.absent(),
     Value<int?> retornoEmDias = const Value.absent(),
     Value<String?> observacoes = const Value.absent(),
+    Value<double?> peso = const Value.absent(),
+    Value<String?> vacinasAplicadas = const Value.absent(),
     DateTime? criadoEm,
   }) => ProntuariosTableData(
     id: id ?? this.id,
@@ -2718,6 +2783,10 @@ class ProntuariosTableData extends DataClass
         ? retornoEmDias.value
         : this.retornoEmDias,
     observacoes: observacoes.present ? observacoes.value : this.observacoes,
+    peso: peso.present ? peso.value : this.peso,
+    vacinasAplicadas: vacinasAplicadas.present
+        ? vacinasAplicadas.value
+        : this.vacinasAplicadas,
     criadoEm: criadoEm ?? this.criadoEm,
   );
   ProntuariosTableData copyWithCompanion(ProntuariosTableCompanion data) {
@@ -2773,6 +2842,10 @@ class ProntuariosTableData extends DataClass
       observacoes: data.observacoes.present
           ? data.observacoes.value
           : this.observacoes,
+      peso: data.peso.present ? data.peso.value : this.peso,
+      vacinasAplicadas: data.vacinasAplicadas.present
+          ? data.vacinasAplicadas.value
+          : this.vacinasAplicadas,
       criadoEm: data.criadoEm.present ? data.criadoEm.value : this.criadoEm,
     );
   }
@@ -2801,6 +2874,8 @@ class ProntuariosTableData extends DataClass
           ..write('examesSolicitados: $examesSolicitados, ')
           ..write('retornoEmDias: $retornoEmDias, ')
           ..write('observacoes: $observacoes, ')
+          ..write('peso: $peso, ')
+          ..write('vacinasAplicadas: $vacinasAplicadas, ')
           ..write('criadoEm: $criadoEm')
           ..write(')'))
         .toString();
@@ -2829,6 +2904,8 @@ class ProntuariosTableData extends DataClass
     examesSolicitados,
     retornoEmDias,
     observacoes,
+    peso,
+    vacinasAplicadas,
     criadoEm,
   ]);
   @override
@@ -2856,6 +2933,8 @@ class ProntuariosTableData extends DataClass
           other.examesSolicitados == this.examesSolicitados &&
           other.retornoEmDias == this.retornoEmDias &&
           other.observacoes == this.observacoes &&
+          other.peso == this.peso &&
+          other.vacinasAplicadas == this.vacinasAplicadas &&
           other.criadoEm == this.criadoEm);
 }
 
@@ -2881,6 +2960,8 @@ class ProntuariosTableCompanion extends UpdateCompanion<ProntuariosTableData> {
   final Value<String?> examesSolicitados;
   final Value<int?> retornoEmDias;
   final Value<String?> observacoes;
+  final Value<double?> peso;
+  final Value<String?> vacinasAplicadas;
   final Value<DateTime> criadoEm;
   const ProntuariosTableCompanion({
     this.id = const Value.absent(),
@@ -2904,6 +2985,8 @@ class ProntuariosTableCompanion extends UpdateCompanion<ProntuariosTableData> {
     this.examesSolicitados = const Value.absent(),
     this.retornoEmDias = const Value.absent(),
     this.observacoes = const Value.absent(),
+    this.peso = const Value.absent(),
+    this.vacinasAplicadas = const Value.absent(),
     this.criadoEm = const Value.absent(),
   });
   ProntuariosTableCompanion.insert({
@@ -2928,6 +3011,8 @@ class ProntuariosTableCompanion extends UpdateCompanion<ProntuariosTableData> {
     this.examesSolicitados = const Value.absent(),
     this.retornoEmDias = const Value.absent(),
     this.observacoes = const Value.absent(),
+    this.peso = const Value.absent(),
+    this.vacinasAplicadas = const Value.absent(),
     this.criadoEm = const Value.absent(),
   }) : petId = Value(petId),
        dataConsulta = Value(dataConsulta),
@@ -2954,6 +3039,8 @@ class ProntuariosTableCompanion extends UpdateCompanion<ProntuariosTableData> {
     Expression<String>? examesSolicitados,
     Expression<int>? retornoEmDias,
     Expression<String>? observacoes,
+    Expression<double>? peso,
+    Expression<String>? vacinasAplicadas,
     Expression<DateTime>? criadoEm,
   }) {
     return RawValuesInsertable({
@@ -2980,6 +3067,8 @@ class ProntuariosTableCompanion extends UpdateCompanion<ProntuariosTableData> {
       if (examesSolicitados != null) 'exames_solicitados': examesSolicitados,
       if (retornoEmDias != null) 'retorno_em_dias': retornoEmDias,
       if (observacoes != null) 'observacoes': observacoes,
+      if (peso != null) 'peso': peso,
+      if (vacinasAplicadas != null) 'vacinas_aplicadas': vacinasAplicadas,
       if (criadoEm != null) 'criado_em': criadoEm,
     });
   }
@@ -3006,6 +3095,8 @@ class ProntuariosTableCompanion extends UpdateCompanion<ProntuariosTableData> {
     Value<String?>? examesSolicitados,
     Value<int?>? retornoEmDias,
     Value<String?>? observacoes,
+    Value<double?>? peso,
+    Value<String?>? vacinasAplicadas,
     Value<DateTime>? criadoEm,
   }) {
     return ProntuariosTableCompanion(
@@ -3031,6 +3122,8 @@ class ProntuariosTableCompanion extends UpdateCompanion<ProntuariosTableData> {
       examesSolicitados: examesSolicitados ?? this.examesSolicitados,
       retornoEmDias: retornoEmDias ?? this.retornoEmDias,
       observacoes: observacoes ?? this.observacoes,
+      peso: peso ?? this.peso,
+      vacinasAplicadas: vacinasAplicadas ?? this.vacinasAplicadas,
       criadoEm: criadoEm ?? this.criadoEm,
     );
   }
@@ -3103,6 +3196,12 @@ class ProntuariosTableCompanion extends UpdateCompanion<ProntuariosTableData> {
     if (observacoes.present) {
       map['observacoes'] = Variable<String>(observacoes.value);
     }
+    if (peso.present) {
+      map['peso'] = Variable<double>(peso.value);
+    }
+    if (vacinasAplicadas.present) {
+      map['vacinas_aplicadas'] = Variable<String>(vacinasAplicadas.value);
+    }
     if (criadoEm.present) {
       map['criado_em'] = Variable<DateTime>(criadoEm.value);
     }
@@ -3133,6 +3232,8 @@ class ProntuariosTableCompanion extends UpdateCompanion<ProntuariosTableData> {
           ..write('examesSolicitados: $examesSolicitados, ')
           ..write('retornoEmDias: $retornoEmDias, ')
           ..write('observacoes: $observacoes, ')
+          ..write('peso: $peso, ')
+          ..write('vacinasAplicadas: $vacinasAplicadas, ')
           ..write('criadoEm: $criadoEm')
           ..write(')'))
         .toString();
@@ -3817,6 +3918,2254 @@ class MedicamentosTableCompanion
   }
 }
 
+class $ExamesTableTable extends ExamesTable
+    with TableInfo<$ExamesTableTable, ExamesTableData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ExamesTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _prontuarioIdMeta = const VerificationMeta(
+    'prontuarioId',
+  );
+  @override
+  late final GeneratedColumn<int> prontuarioId = GeneratedColumn<int>(
+    'prontuario_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES prontuarios (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _tipoMeta = const VerificationMeta('tipo');
+  @override
+  late final GeneratedColumn<String> tipo = GeneratedColumn<String>(
+    'tipo',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _dataRealizacaoMeta = const VerificationMeta(
+    'dataRealizacao',
+  );
+  @override
+  late final GeneratedColumn<DateTime> dataRealizacao =
+      GeneratedColumn<DateTime>(
+        'data_realizacao',
+        aliasedName,
+        true,
+        type: DriftSqlType.dateTime,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _caminhoArquivoMeta = const VerificationMeta(
+    'caminhoArquivo',
+  );
+  @override
+  late final GeneratedColumn<String> caminhoArquivo = GeneratedColumn<String>(
+    'caminho_arquivo',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _tipoArquivoMeta = const VerificationMeta(
+    'tipoArquivo',
+  );
+  @override
+  late final GeneratedColumn<String> tipoArquivo = GeneratedColumn<String>(
+    'tipo_arquivo',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _observacoesMeta = const VerificationMeta(
+    'observacoes',
+  );
+  @override
+  late final GeneratedColumn<String> observacoes = GeneratedColumn<String>(
+    'observacoes',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _criadoEmMeta = const VerificationMeta(
+    'criadoEm',
+  );
+  @override
+  late final GeneratedColumn<DateTime> criadoEm = GeneratedColumn<DateTime>(
+    'criado_em',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    prontuarioId,
+    tipo,
+    dataRealizacao,
+    caminhoArquivo,
+    tipoArquivo,
+    observacoes,
+    criadoEm,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'exames';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ExamesTableData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('prontuario_id')) {
+      context.handle(
+        _prontuarioIdMeta,
+        prontuarioId.isAcceptableOrUnknown(
+          data['prontuario_id']!,
+          _prontuarioIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_prontuarioIdMeta);
+    }
+    if (data.containsKey('tipo')) {
+      context.handle(
+        _tipoMeta,
+        tipo.isAcceptableOrUnknown(data['tipo']!, _tipoMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_tipoMeta);
+    }
+    if (data.containsKey('data_realizacao')) {
+      context.handle(
+        _dataRealizacaoMeta,
+        dataRealizacao.isAcceptableOrUnknown(
+          data['data_realizacao']!,
+          _dataRealizacaoMeta,
+        ),
+      );
+    }
+    if (data.containsKey('caminho_arquivo')) {
+      context.handle(
+        _caminhoArquivoMeta,
+        caminhoArquivo.isAcceptableOrUnknown(
+          data['caminho_arquivo']!,
+          _caminhoArquivoMeta,
+        ),
+      );
+    }
+    if (data.containsKey('tipo_arquivo')) {
+      context.handle(
+        _tipoArquivoMeta,
+        tipoArquivo.isAcceptableOrUnknown(
+          data['tipo_arquivo']!,
+          _tipoArquivoMeta,
+        ),
+      );
+    }
+    if (data.containsKey('observacoes')) {
+      context.handle(
+        _observacoesMeta,
+        observacoes.isAcceptableOrUnknown(
+          data['observacoes']!,
+          _observacoesMeta,
+        ),
+      );
+    }
+    if (data.containsKey('criado_em')) {
+      context.handle(
+        _criadoEmMeta,
+        criadoEm.isAcceptableOrUnknown(data['criado_em']!, _criadoEmMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ExamesTableData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ExamesTableData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      prontuarioId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}prontuario_id'],
+      )!,
+      tipo: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}tipo'],
+      )!,
+      dataRealizacao: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}data_realizacao'],
+      ),
+      caminhoArquivo: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}caminho_arquivo'],
+      ),
+      tipoArquivo: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}tipo_arquivo'],
+      ),
+      observacoes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}observacoes'],
+      ),
+      criadoEm: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}criado_em'],
+      )!,
+    );
+  }
+
+  @override
+  $ExamesTableTable createAlias(String alias) {
+    return $ExamesTableTable(attachedDatabase, alias);
+  }
+}
+
+class ExamesTableData extends DataClass implements Insertable<ExamesTableData> {
+  final int id;
+  final int prontuarioId;
+  final String tipo;
+  final DateTime? dataRealizacao;
+  final String? caminhoArquivo;
+  final String? tipoArquivo;
+  final String? observacoes;
+  final DateTime criadoEm;
+  const ExamesTableData({
+    required this.id,
+    required this.prontuarioId,
+    required this.tipo,
+    this.dataRealizacao,
+    this.caminhoArquivo,
+    this.tipoArquivo,
+    this.observacoes,
+    required this.criadoEm,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['prontuario_id'] = Variable<int>(prontuarioId);
+    map['tipo'] = Variable<String>(tipo);
+    if (!nullToAbsent || dataRealizacao != null) {
+      map['data_realizacao'] = Variable<DateTime>(dataRealizacao);
+    }
+    if (!nullToAbsent || caminhoArquivo != null) {
+      map['caminho_arquivo'] = Variable<String>(caminhoArquivo);
+    }
+    if (!nullToAbsent || tipoArquivo != null) {
+      map['tipo_arquivo'] = Variable<String>(tipoArquivo);
+    }
+    if (!nullToAbsent || observacoes != null) {
+      map['observacoes'] = Variable<String>(observacoes);
+    }
+    map['criado_em'] = Variable<DateTime>(criadoEm);
+    return map;
+  }
+
+  ExamesTableCompanion toCompanion(bool nullToAbsent) {
+    return ExamesTableCompanion(
+      id: Value(id),
+      prontuarioId: Value(prontuarioId),
+      tipo: Value(tipo),
+      dataRealizacao: dataRealizacao == null && nullToAbsent
+          ? const Value.absent()
+          : Value(dataRealizacao),
+      caminhoArquivo: caminhoArquivo == null && nullToAbsent
+          ? const Value.absent()
+          : Value(caminhoArquivo),
+      tipoArquivo: tipoArquivo == null && nullToAbsent
+          ? const Value.absent()
+          : Value(tipoArquivo),
+      observacoes: observacoes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(observacoes),
+      criadoEm: Value(criadoEm),
+    );
+  }
+
+  factory ExamesTableData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ExamesTableData(
+      id: serializer.fromJson<int>(json['id']),
+      prontuarioId: serializer.fromJson<int>(json['prontuarioId']),
+      tipo: serializer.fromJson<String>(json['tipo']),
+      dataRealizacao: serializer.fromJson<DateTime?>(json['dataRealizacao']),
+      caminhoArquivo: serializer.fromJson<String?>(json['caminhoArquivo']),
+      tipoArquivo: serializer.fromJson<String?>(json['tipoArquivo']),
+      observacoes: serializer.fromJson<String?>(json['observacoes']),
+      criadoEm: serializer.fromJson<DateTime>(json['criadoEm']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'prontuarioId': serializer.toJson<int>(prontuarioId),
+      'tipo': serializer.toJson<String>(tipo),
+      'dataRealizacao': serializer.toJson<DateTime?>(dataRealizacao),
+      'caminhoArquivo': serializer.toJson<String?>(caminhoArquivo),
+      'tipoArquivo': serializer.toJson<String?>(tipoArquivo),
+      'observacoes': serializer.toJson<String?>(observacoes),
+      'criadoEm': serializer.toJson<DateTime>(criadoEm),
+    };
+  }
+
+  ExamesTableData copyWith({
+    int? id,
+    int? prontuarioId,
+    String? tipo,
+    Value<DateTime?> dataRealizacao = const Value.absent(),
+    Value<String?> caminhoArquivo = const Value.absent(),
+    Value<String?> tipoArquivo = const Value.absent(),
+    Value<String?> observacoes = const Value.absent(),
+    DateTime? criadoEm,
+  }) => ExamesTableData(
+    id: id ?? this.id,
+    prontuarioId: prontuarioId ?? this.prontuarioId,
+    tipo: tipo ?? this.tipo,
+    dataRealizacao: dataRealizacao.present
+        ? dataRealizacao.value
+        : this.dataRealizacao,
+    caminhoArquivo: caminhoArquivo.present
+        ? caminhoArquivo.value
+        : this.caminhoArquivo,
+    tipoArquivo: tipoArquivo.present ? tipoArquivo.value : this.tipoArquivo,
+    observacoes: observacoes.present ? observacoes.value : this.observacoes,
+    criadoEm: criadoEm ?? this.criadoEm,
+  );
+  ExamesTableData copyWithCompanion(ExamesTableCompanion data) {
+    return ExamesTableData(
+      id: data.id.present ? data.id.value : this.id,
+      prontuarioId: data.prontuarioId.present
+          ? data.prontuarioId.value
+          : this.prontuarioId,
+      tipo: data.tipo.present ? data.tipo.value : this.tipo,
+      dataRealizacao: data.dataRealizacao.present
+          ? data.dataRealizacao.value
+          : this.dataRealizacao,
+      caminhoArquivo: data.caminhoArquivo.present
+          ? data.caminhoArquivo.value
+          : this.caminhoArquivo,
+      tipoArquivo: data.tipoArquivo.present
+          ? data.tipoArquivo.value
+          : this.tipoArquivo,
+      observacoes: data.observacoes.present
+          ? data.observacoes.value
+          : this.observacoes,
+      criadoEm: data.criadoEm.present ? data.criadoEm.value : this.criadoEm,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ExamesTableData(')
+          ..write('id: $id, ')
+          ..write('prontuarioId: $prontuarioId, ')
+          ..write('tipo: $tipo, ')
+          ..write('dataRealizacao: $dataRealizacao, ')
+          ..write('caminhoArquivo: $caminhoArquivo, ')
+          ..write('tipoArquivo: $tipoArquivo, ')
+          ..write('observacoes: $observacoes, ')
+          ..write('criadoEm: $criadoEm')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    prontuarioId,
+    tipo,
+    dataRealizacao,
+    caminhoArquivo,
+    tipoArquivo,
+    observacoes,
+    criadoEm,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ExamesTableData &&
+          other.id == this.id &&
+          other.prontuarioId == this.prontuarioId &&
+          other.tipo == this.tipo &&
+          other.dataRealizacao == this.dataRealizacao &&
+          other.caminhoArquivo == this.caminhoArquivo &&
+          other.tipoArquivo == this.tipoArquivo &&
+          other.observacoes == this.observacoes &&
+          other.criadoEm == this.criadoEm);
+}
+
+class ExamesTableCompanion extends UpdateCompanion<ExamesTableData> {
+  final Value<int> id;
+  final Value<int> prontuarioId;
+  final Value<String> tipo;
+  final Value<DateTime?> dataRealizacao;
+  final Value<String?> caminhoArquivo;
+  final Value<String?> tipoArquivo;
+  final Value<String?> observacoes;
+  final Value<DateTime> criadoEm;
+  const ExamesTableCompanion({
+    this.id = const Value.absent(),
+    this.prontuarioId = const Value.absent(),
+    this.tipo = const Value.absent(),
+    this.dataRealizacao = const Value.absent(),
+    this.caminhoArquivo = const Value.absent(),
+    this.tipoArquivo = const Value.absent(),
+    this.observacoes = const Value.absent(),
+    this.criadoEm = const Value.absent(),
+  });
+  ExamesTableCompanion.insert({
+    this.id = const Value.absent(),
+    required int prontuarioId,
+    required String tipo,
+    this.dataRealizacao = const Value.absent(),
+    this.caminhoArquivo = const Value.absent(),
+    this.tipoArquivo = const Value.absent(),
+    this.observacoes = const Value.absent(),
+    this.criadoEm = const Value.absent(),
+  }) : prontuarioId = Value(prontuarioId),
+       tipo = Value(tipo);
+  static Insertable<ExamesTableData> custom({
+    Expression<int>? id,
+    Expression<int>? prontuarioId,
+    Expression<String>? tipo,
+    Expression<DateTime>? dataRealizacao,
+    Expression<String>? caminhoArquivo,
+    Expression<String>? tipoArquivo,
+    Expression<String>? observacoes,
+    Expression<DateTime>? criadoEm,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (prontuarioId != null) 'prontuario_id': prontuarioId,
+      if (tipo != null) 'tipo': tipo,
+      if (dataRealizacao != null) 'data_realizacao': dataRealizacao,
+      if (caminhoArquivo != null) 'caminho_arquivo': caminhoArquivo,
+      if (tipoArquivo != null) 'tipo_arquivo': tipoArquivo,
+      if (observacoes != null) 'observacoes': observacoes,
+      if (criadoEm != null) 'criado_em': criadoEm,
+    });
+  }
+
+  ExamesTableCompanion copyWith({
+    Value<int>? id,
+    Value<int>? prontuarioId,
+    Value<String>? tipo,
+    Value<DateTime?>? dataRealizacao,
+    Value<String?>? caminhoArquivo,
+    Value<String?>? tipoArquivo,
+    Value<String?>? observacoes,
+    Value<DateTime>? criadoEm,
+  }) {
+    return ExamesTableCompanion(
+      id: id ?? this.id,
+      prontuarioId: prontuarioId ?? this.prontuarioId,
+      tipo: tipo ?? this.tipo,
+      dataRealizacao: dataRealizacao ?? this.dataRealizacao,
+      caminhoArquivo: caminhoArquivo ?? this.caminhoArquivo,
+      tipoArquivo: tipoArquivo ?? this.tipoArquivo,
+      observacoes: observacoes ?? this.observacoes,
+      criadoEm: criadoEm ?? this.criadoEm,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (prontuarioId.present) {
+      map['prontuario_id'] = Variable<int>(prontuarioId.value);
+    }
+    if (tipo.present) {
+      map['tipo'] = Variable<String>(tipo.value);
+    }
+    if (dataRealizacao.present) {
+      map['data_realizacao'] = Variable<DateTime>(dataRealizacao.value);
+    }
+    if (caminhoArquivo.present) {
+      map['caminho_arquivo'] = Variable<String>(caminhoArquivo.value);
+    }
+    if (tipoArquivo.present) {
+      map['tipo_arquivo'] = Variable<String>(tipoArquivo.value);
+    }
+    if (observacoes.present) {
+      map['observacoes'] = Variable<String>(observacoes.value);
+    }
+    if (criadoEm.present) {
+      map['criado_em'] = Variable<DateTime>(criadoEm.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ExamesTableCompanion(')
+          ..write('id: $id, ')
+          ..write('prontuarioId: $prontuarioId, ')
+          ..write('tipo: $tipo, ')
+          ..write('dataRealizacao: $dataRealizacao, ')
+          ..write('caminhoArquivo: $caminhoArquivo, ')
+          ..write('tipoArquivo: $tipoArquivo, ')
+          ..write('observacoes: $observacoes, ')
+          ..write('criadoEm: $criadoEm')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ReceituarioTableTable extends ReceituarioTable
+    with TableInfo<$ReceituarioTableTable, ReceituarioTableData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ReceituarioTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _prontuarioIdMeta = const VerificationMeta(
+    'prontuarioId',
+  );
+  @override
+  late final GeneratedColumn<int> prontuarioId = GeneratedColumn<int>(
+    'prontuario_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES prontuarios (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _viaAdministracaoMeta = const VerificationMeta(
+    'viaAdministracao',
+  );
+  @override
+  late final GeneratedColumn<String> viaAdministracao = GeneratedColumn<String>(
+    'via_administracao',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _observacoesMeta = const VerificationMeta(
+    'observacoes',
+  );
+  @override
+  late final GeneratedColumn<String> observacoes = GeneratedColumn<String>(
+    'observacoes',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _criadoEmMeta = const VerificationMeta(
+    'criadoEm',
+  );
+  @override
+  late final GeneratedColumn<DateTime> criadoEm = GeneratedColumn<DateTime>(
+    'criado_em',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    prontuarioId,
+    viaAdministracao,
+    observacoes,
+    criadoEm,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'receituario';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ReceituarioTableData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('prontuario_id')) {
+      context.handle(
+        _prontuarioIdMeta,
+        prontuarioId.isAcceptableOrUnknown(
+          data['prontuario_id']!,
+          _prontuarioIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_prontuarioIdMeta);
+    }
+    if (data.containsKey('via_administracao')) {
+      context.handle(
+        _viaAdministracaoMeta,
+        viaAdministracao.isAcceptableOrUnknown(
+          data['via_administracao']!,
+          _viaAdministracaoMeta,
+        ),
+      );
+    }
+    if (data.containsKey('observacoes')) {
+      context.handle(
+        _observacoesMeta,
+        observacoes.isAcceptableOrUnknown(
+          data['observacoes']!,
+          _observacoesMeta,
+        ),
+      );
+    }
+    if (data.containsKey('criado_em')) {
+      context.handle(
+        _criadoEmMeta,
+        criadoEm.isAcceptableOrUnknown(data['criado_em']!, _criadoEmMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ReceituarioTableData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ReceituarioTableData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      prontuarioId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}prontuario_id'],
+      )!,
+      viaAdministracao: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}via_administracao'],
+      ),
+      observacoes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}observacoes'],
+      ),
+      criadoEm: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}criado_em'],
+      )!,
+    );
+  }
+
+  @override
+  $ReceituarioTableTable createAlias(String alias) {
+    return $ReceituarioTableTable(attachedDatabase, alias);
+  }
+}
+
+class ReceituarioTableData extends DataClass
+    implements Insertable<ReceituarioTableData> {
+  final int id;
+  final int prontuarioId;
+  final String? viaAdministracao;
+  final String? observacoes;
+  final DateTime criadoEm;
+  const ReceituarioTableData({
+    required this.id,
+    required this.prontuarioId,
+    this.viaAdministracao,
+    this.observacoes,
+    required this.criadoEm,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['prontuario_id'] = Variable<int>(prontuarioId);
+    if (!nullToAbsent || viaAdministracao != null) {
+      map['via_administracao'] = Variable<String>(viaAdministracao);
+    }
+    if (!nullToAbsent || observacoes != null) {
+      map['observacoes'] = Variable<String>(observacoes);
+    }
+    map['criado_em'] = Variable<DateTime>(criadoEm);
+    return map;
+  }
+
+  ReceituarioTableCompanion toCompanion(bool nullToAbsent) {
+    return ReceituarioTableCompanion(
+      id: Value(id),
+      prontuarioId: Value(prontuarioId),
+      viaAdministracao: viaAdministracao == null && nullToAbsent
+          ? const Value.absent()
+          : Value(viaAdministracao),
+      observacoes: observacoes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(observacoes),
+      criadoEm: Value(criadoEm),
+    );
+  }
+
+  factory ReceituarioTableData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ReceituarioTableData(
+      id: serializer.fromJson<int>(json['id']),
+      prontuarioId: serializer.fromJson<int>(json['prontuarioId']),
+      viaAdministracao: serializer.fromJson<String?>(json['viaAdministracao']),
+      observacoes: serializer.fromJson<String?>(json['observacoes']),
+      criadoEm: serializer.fromJson<DateTime>(json['criadoEm']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'prontuarioId': serializer.toJson<int>(prontuarioId),
+      'viaAdministracao': serializer.toJson<String?>(viaAdministracao),
+      'observacoes': serializer.toJson<String?>(observacoes),
+      'criadoEm': serializer.toJson<DateTime>(criadoEm),
+    };
+  }
+
+  ReceituarioTableData copyWith({
+    int? id,
+    int? prontuarioId,
+    Value<String?> viaAdministracao = const Value.absent(),
+    Value<String?> observacoes = const Value.absent(),
+    DateTime? criadoEm,
+  }) => ReceituarioTableData(
+    id: id ?? this.id,
+    prontuarioId: prontuarioId ?? this.prontuarioId,
+    viaAdministracao: viaAdministracao.present
+        ? viaAdministracao.value
+        : this.viaAdministracao,
+    observacoes: observacoes.present ? observacoes.value : this.observacoes,
+    criadoEm: criadoEm ?? this.criadoEm,
+  );
+  ReceituarioTableData copyWithCompanion(ReceituarioTableCompanion data) {
+    return ReceituarioTableData(
+      id: data.id.present ? data.id.value : this.id,
+      prontuarioId: data.prontuarioId.present
+          ? data.prontuarioId.value
+          : this.prontuarioId,
+      viaAdministracao: data.viaAdministracao.present
+          ? data.viaAdministracao.value
+          : this.viaAdministracao,
+      observacoes: data.observacoes.present
+          ? data.observacoes.value
+          : this.observacoes,
+      criadoEm: data.criadoEm.present ? data.criadoEm.value : this.criadoEm,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ReceituarioTableData(')
+          ..write('id: $id, ')
+          ..write('prontuarioId: $prontuarioId, ')
+          ..write('viaAdministracao: $viaAdministracao, ')
+          ..write('observacoes: $observacoes, ')
+          ..write('criadoEm: $criadoEm')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, prontuarioId, viaAdministracao, observacoes, criadoEm);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ReceituarioTableData &&
+          other.id == this.id &&
+          other.prontuarioId == this.prontuarioId &&
+          other.viaAdministracao == this.viaAdministracao &&
+          other.observacoes == this.observacoes &&
+          other.criadoEm == this.criadoEm);
+}
+
+class ReceituarioTableCompanion extends UpdateCompanion<ReceituarioTableData> {
+  final Value<int> id;
+  final Value<int> prontuarioId;
+  final Value<String?> viaAdministracao;
+  final Value<String?> observacoes;
+  final Value<DateTime> criadoEm;
+  const ReceituarioTableCompanion({
+    this.id = const Value.absent(),
+    this.prontuarioId = const Value.absent(),
+    this.viaAdministracao = const Value.absent(),
+    this.observacoes = const Value.absent(),
+    this.criadoEm = const Value.absent(),
+  });
+  ReceituarioTableCompanion.insert({
+    this.id = const Value.absent(),
+    required int prontuarioId,
+    this.viaAdministracao = const Value.absent(),
+    this.observacoes = const Value.absent(),
+    this.criadoEm = const Value.absent(),
+  }) : prontuarioId = Value(prontuarioId);
+  static Insertable<ReceituarioTableData> custom({
+    Expression<int>? id,
+    Expression<int>? prontuarioId,
+    Expression<String>? viaAdministracao,
+    Expression<String>? observacoes,
+    Expression<DateTime>? criadoEm,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (prontuarioId != null) 'prontuario_id': prontuarioId,
+      if (viaAdministracao != null) 'via_administracao': viaAdministracao,
+      if (observacoes != null) 'observacoes': observacoes,
+      if (criadoEm != null) 'criado_em': criadoEm,
+    });
+  }
+
+  ReceituarioTableCompanion copyWith({
+    Value<int>? id,
+    Value<int>? prontuarioId,
+    Value<String?>? viaAdministracao,
+    Value<String?>? observacoes,
+    Value<DateTime>? criadoEm,
+  }) {
+    return ReceituarioTableCompanion(
+      id: id ?? this.id,
+      prontuarioId: prontuarioId ?? this.prontuarioId,
+      viaAdministracao: viaAdministracao ?? this.viaAdministracao,
+      observacoes: observacoes ?? this.observacoes,
+      criadoEm: criadoEm ?? this.criadoEm,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (prontuarioId.present) {
+      map['prontuario_id'] = Variable<int>(prontuarioId.value);
+    }
+    if (viaAdministracao.present) {
+      map['via_administracao'] = Variable<String>(viaAdministracao.value);
+    }
+    if (observacoes.present) {
+      map['observacoes'] = Variable<String>(observacoes.value);
+    }
+    if (criadoEm.present) {
+      map['criado_em'] = Variable<DateTime>(criadoEm.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ReceituarioTableCompanion(')
+          ..write('id: $id, ')
+          ..write('prontuarioId: $prontuarioId, ')
+          ..write('viaAdministracao: $viaAdministracao, ')
+          ..write('observacoes: $observacoes, ')
+          ..write('criadoEm: $criadoEm')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ReceituarioItemTableTable extends ReceituarioItemTable
+    with TableInfo<$ReceituarioItemTableTable, ReceituarioItemTableData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ReceituarioItemTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _receituarioIdMeta = const VerificationMeta(
+    'receituarioId',
+  );
+  @override
+  late final GeneratedColumn<int> receituarioId = GeneratedColumn<int>(
+    'receituario_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES receituario (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _medicamentoMeta = const VerificationMeta(
+    'medicamento',
+  );
+  @override
+  late final GeneratedColumn<String> medicamento = GeneratedColumn<String>(
+    'medicamento',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _doseMeta = const VerificationMeta('dose');
+  @override
+  late final GeneratedColumn<String> dose = GeneratedColumn<String>(
+    'dose',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _frequenciaMeta = const VerificationMeta(
+    'frequencia',
+  );
+  @override
+  late final GeneratedColumn<String> frequencia = GeneratedColumn<String>(
+    'frequencia',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _duracaoMeta = const VerificationMeta(
+    'duracao',
+  );
+  @override
+  late final GeneratedColumn<String> duracao = GeneratedColumn<String>(
+    'duracao',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _observacoesMeta = const VerificationMeta(
+    'observacoes',
+  );
+  @override
+  late final GeneratedColumn<String> observacoes = GeneratedColumn<String>(
+    'observacoes',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    receituarioId,
+    medicamento,
+    dose,
+    frequencia,
+    duracao,
+    observacoes,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'receituario_itens';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ReceituarioItemTableData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('receituario_id')) {
+      context.handle(
+        _receituarioIdMeta,
+        receituarioId.isAcceptableOrUnknown(
+          data['receituario_id']!,
+          _receituarioIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_receituarioIdMeta);
+    }
+    if (data.containsKey('medicamento')) {
+      context.handle(
+        _medicamentoMeta,
+        medicamento.isAcceptableOrUnknown(
+          data['medicamento']!,
+          _medicamentoMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_medicamentoMeta);
+    }
+    if (data.containsKey('dose')) {
+      context.handle(
+        _doseMeta,
+        dose.isAcceptableOrUnknown(data['dose']!, _doseMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_doseMeta);
+    }
+    if (data.containsKey('frequencia')) {
+      context.handle(
+        _frequenciaMeta,
+        frequencia.isAcceptableOrUnknown(data['frequencia']!, _frequenciaMeta),
+      );
+    }
+    if (data.containsKey('duracao')) {
+      context.handle(
+        _duracaoMeta,
+        duracao.isAcceptableOrUnknown(data['duracao']!, _duracaoMeta),
+      );
+    }
+    if (data.containsKey('observacoes')) {
+      context.handle(
+        _observacoesMeta,
+        observacoes.isAcceptableOrUnknown(
+          data['observacoes']!,
+          _observacoesMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ReceituarioItemTableData map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ReceituarioItemTableData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      receituarioId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}receituario_id'],
+      )!,
+      medicamento: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}medicamento'],
+      )!,
+      dose: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}dose'],
+      )!,
+      frequencia: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}frequencia'],
+      ),
+      duracao: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}duracao'],
+      ),
+      observacoes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}observacoes'],
+      ),
+    );
+  }
+
+  @override
+  $ReceituarioItemTableTable createAlias(String alias) {
+    return $ReceituarioItemTableTable(attachedDatabase, alias);
+  }
+}
+
+class ReceituarioItemTableData extends DataClass
+    implements Insertable<ReceituarioItemTableData> {
+  final int id;
+  final int receituarioId;
+  final String medicamento;
+  final String dose;
+  final String? frequencia;
+  final String? duracao;
+  final String? observacoes;
+  const ReceituarioItemTableData({
+    required this.id,
+    required this.receituarioId,
+    required this.medicamento,
+    required this.dose,
+    this.frequencia,
+    this.duracao,
+    this.observacoes,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['receituario_id'] = Variable<int>(receituarioId);
+    map['medicamento'] = Variable<String>(medicamento);
+    map['dose'] = Variable<String>(dose);
+    if (!nullToAbsent || frequencia != null) {
+      map['frequencia'] = Variable<String>(frequencia);
+    }
+    if (!nullToAbsent || duracao != null) {
+      map['duracao'] = Variable<String>(duracao);
+    }
+    if (!nullToAbsent || observacoes != null) {
+      map['observacoes'] = Variable<String>(observacoes);
+    }
+    return map;
+  }
+
+  ReceituarioItemTableCompanion toCompanion(bool nullToAbsent) {
+    return ReceituarioItemTableCompanion(
+      id: Value(id),
+      receituarioId: Value(receituarioId),
+      medicamento: Value(medicamento),
+      dose: Value(dose),
+      frequencia: frequencia == null && nullToAbsent
+          ? const Value.absent()
+          : Value(frequencia),
+      duracao: duracao == null && nullToAbsent
+          ? const Value.absent()
+          : Value(duracao),
+      observacoes: observacoes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(observacoes),
+    );
+  }
+
+  factory ReceituarioItemTableData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ReceituarioItemTableData(
+      id: serializer.fromJson<int>(json['id']),
+      receituarioId: serializer.fromJson<int>(json['receituarioId']),
+      medicamento: serializer.fromJson<String>(json['medicamento']),
+      dose: serializer.fromJson<String>(json['dose']),
+      frequencia: serializer.fromJson<String?>(json['frequencia']),
+      duracao: serializer.fromJson<String?>(json['duracao']),
+      observacoes: serializer.fromJson<String?>(json['observacoes']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'receituarioId': serializer.toJson<int>(receituarioId),
+      'medicamento': serializer.toJson<String>(medicamento),
+      'dose': serializer.toJson<String>(dose),
+      'frequencia': serializer.toJson<String?>(frequencia),
+      'duracao': serializer.toJson<String?>(duracao),
+      'observacoes': serializer.toJson<String?>(observacoes),
+    };
+  }
+
+  ReceituarioItemTableData copyWith({
+    int? id,
+    int? receituarioId,
+    String? medicamento,
+    String? dose,
+    Value<String?> frequencia = const Value.absent(),
+    Value<String?> duracao = const Value.absent(),
+    Value<String?> observacoes = const Value.absent(),
+  }) => ReceituarioItemTableData(
+    id: id ?? this.id,
+    receituarioId: receituarioId ?? this.receituarioId,
+    medicamento: medicamento ?? this.medicamento,
+    dose: dose ?? this.dose,
+    frequencia: frequencia.present ? frequencia.value : this.frequencia,
+    duracao: duracao.present ? duracao.value : this.duracao,
+    observacoes: observacoes.present ? observacoes.value : this.observacoes,
+  );
+  ReceituarioItemTableData copyWithCompanion(
+    ReceituarioItemTableCompanion data,
+  ) {
+    return ReceituarioItemTableData(
+      id: data.id.present ? data.id.value : this.id,
+      receituarioId: data.receituarioId.present
+          ? data.receituarioId.value
+          : this.receituarioId,
+      medicamento: data.medicamento.present
+          ? data.medicamento.value
+          : this.medicamento,
+      dose: data.dose.present ? data.dose.value : this.dose,
+      frequencia: data.frequencia.present
+          ? data.frequencia.value
+          : this.frequencia,
+      duracao: data.duracao.present ? data.duracao.value : this.duracao,
+      observacoes: data.observacoes.present
+          ? data.observacoes.value
+          : this.observacoes,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ReceituarioItemTableData(')
+          ..write('id: $id, ')
+          ..write('receituarioId: $receituarioId, ')
+          ..write('medicamento: $medicamento, ')
+          ..write('dose: $dose, ')
+          ..write('frequencia: $frequencia, ')
+          ..write('duracao: $duracao, ')
+          ..write('observacoes: $observacoes')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    receituarioId,
+    medicamento,
+    dose,
+    frequencia,
+    duracao,
+    observacoes,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ReceituarioItemTableData &&
+          other.id == this.id &&
+          other.receituarioId == this.receituarioId &&
+          other.medicamento == this.medicamento &&
+          other.dose == this.dose &&
+          other.frequencia == this.frequencia &&
+          other.duracao == this.duracao &&
+          other.observacoes == this.observacoes);
+}
+
+class ReceituarioItemTableCompanion
+    extends UpdateCompanion<ReceituarioItemTableData> {
+  final Value<int> id;
+  final Value<int> receituarioId;
+  final Value<String> medicamento;
+  final Value<String> dose;
+  final Value<String?> frequencia;
+  final Value<String?> duracao;
+  final Value<String?> observacoes;
+  const ReceituarioItemTableCompanion({
+    this.id = const Value.absent(),
+    this.receituarioId = const Value.absent(),
+    this.medicamento = const Value.absent(),
+    this.dose = const Value.absent(),
+    this.frequencia = const Value.absent(),
+    this.duracao = const Value.absent(),
+    this.observacoes = const Value.absent(),
+  });
+  ReceituarioItemTableCompanion.insert({
+    this.id = const Value.absent(),
+    required int receituarioId,
+    required String medicamento,
+    required String dose,
+    this.frequencia = const Value.absent(),
+    this.duracao = const Value.absent(),
+    this.observacoes = const Value.absent(),
+  }) : receituarioId = Value(receituarioId),
+       medicamento = Value(medicamento),
+       dose = Value(dose);
+  static Insertable<ReceituarioItemTableData> custom({
+    Expression<int>? id,
+    Expression<int>? receituarioId,
+    Expression<String>? medicamento,
+    Expression<String>? dose,
+    Expression<String>? frequencia,
+    Expression<String>? duracao,
+    Expression<String>? observacoes,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (receituarioId != null) 'receituario_id': receituarioId,
+      if (medicamento != null) 'medicamento': medicamento,
+      if (dose != null) 'dose': dose,
+      if (frequencia != null) 'frequencia': frequencia,
+      if (duracao != null) 'duracao': duracao,
+      if (observacoes != null) 'observacoes': observacoes,
+    });
+  }
+
+  ReceituarioItemTableCompanion copyWith({
+    Value<int>? id,
+    Value<int>? receituarioId,
+    Value<String>? medicamento,
+    Value<String>? dose,
+    Value<String?>? frequencia,
+    Value<String?>? duracao,
+    Value<String?>? observacoes,
+  }) {
+    return ReceituarioItemTableCompanion(
+      id: id ?? this.id,
+      receituarioId: receituarioId ?? this.receituarioId,
+      medicamento: medicamento ?? this.medicamento,
+      dose: dose ?? this.dose,
+      frequencia: frequencia ?? this.frequencia,
+      duracao: duracao ?? this.duracao,
+      observacoes: observacoes ?? this.observacoes,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (receituarioId.present) {
+      map['receituario_id'] = Variable<int>(receituarioId.value);
+    }
+    if (medicamento.present) {
+      map['medicamento'] = Variable<String>(medicamento.value);
+    }
+    if (dose.present) {
+      map['dose'] = Variable<String>(dose.value);
+    }
+    if (frequencia.present) {
+      map['frequencia'] = Variable<String>(frequencia.value);
+    }
+    if (duracao.present) {
+      map['duracao'] = Variable<String>(duracao.value);
+    }
+    if (observacoes.present) {
+      map['observacoes'] = Variable<String>(observacoes.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ReceituarioItemTableCompanion(')
+          ..write('id: $id, ')
+          ..write('receituarioId: $receituarioId, ')
+          ..write('medicamento: $medicamento, ')
+          ..write('dose: $dose, ')
+          ..write('frequencia: $frequencia, ')
+          ..write('duracao: $duracao, ')
+          ..write('observacoes: $observacoes')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $TemplateReceituarioTableTable extends TemplateReceituarioTable
+    with
+        TableInfo<
+          $TemplateReceituarioTableTable,
+          TemplateReceituarioTableData
+        > {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TemplateReceituarioTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _nomeMeta = const VerificationMeta('nome');
+  @override
+  late final GeneratedColumn<String> nome = GeneratedColumn<String>(
+    'nome',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _viaAdministracaoMeta = const VerificationMeta(
+    'viaAdministracao',
+  );
+  @override
+  late final GeneratedColumn<String> viaAdministracao = GeneratedColumn<String>(
+    'via_administracao',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _observacoesMeta = const VerificationMeta(
+    'observacoes',
+  );
+  @override
+  late final GeneratedColumn<String> observacoes = GeneratedColumn<String>(
+    'observacoes',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _criadoEmMeta = const VerificationMeta(
+    'criadoEm',
+  );
+  @override
+  late final GeneratedColumn<DateTime> criadoEm = GeneratedColumn<DateTime>(
+    'criado_em',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    nome,
+    viaAdministracao,
+    observacoes,
+    criadoEm,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'templates_receituario';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<TemplateReceituarioTableData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('nome')) {
+      context.handle(
+        _nomeMeta,
+        nome.isAcceptableOrUnknown(data['nome']!, _nomeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nomeMeta);
+    }
+    if (data.containsKey('via_administracao')) {
+      context.handle(
+        _viaAdministracaoMeta,
+        viaAdministracao.isAcceptableOrUnknown(
+          data['via_administracao']!,
+          _viaAdministracaoMeta,
+        ),
+      );
+    }
+    if (data.containsKey('observacoes')) {
+      context.handle(
+        _observacoesMeta,
+        observacoes.isAcceptableOrUnknown(
+          data['observacoes']!,
+          _observacoesMeta,
+        ),
+      );
+    }
+    if (data.containsKey('criado_em')) {
+      context.handle(
+        _criadoEmMeta,
+        criadoEm.isAcceptableOrUnknown(data['criado_em']!, _criadoEmMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  TemplateReceituarioTableData map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return TemplateReceituarioTableData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      nome: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}nome'],
+      )!,
+      viaAdministracao: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}via_administracao'],
+      ),
+      observacoes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}observacoes'],
+      ),
+      criadoEm: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}criado_em'],
+      )!,
+    );
+  }
+
+  @override
+  $TemplateReceituarioTableTable createAlias(String alias) {
+    return $TemplateReceituarioTableTable(attachedDatabase, alias);
+  }
+}
+
+class TemplateReceituarioTableData extends DataClass
+    implements Insertable<TemplateReceituarioTableData> {
+  final int id;
+  final String nome;
+  final String? viaAdministracao;
+  final String? observacoes;
+  final DateTime criadoEm;
+  const TemplateReceituarioTableData({
+    required this.id,
+    required this.nome,
+    this.viaAdministracao,
+    this.observacoes,
+    required this.criadoEm,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['nome'] = Variable<String>(nome);
+    if (!nullToAbsent || viaAdministracao != null) {
+      map['via_administracao'] = Variable<String>(viaAdministracao);
+    }
+    if (!nullToAbsent || observacoes != null) {
+      map['observacoes'] = Variable<String>(observacoes);
+    }
+    map['criado_em'] = Variable<DateTime>(criadoEm);
+    return map;
+  }
+
+  TemplateReceituarioTableCompanion toCompanion(bool nullToAbsent) {
+    return TemplateReceituarioTableCompanion(
+      id: Value(id),
+      nome: Value(nome),
+      viaAdministracao: viaAdministracao == null && nullToAbsent
+          ? const Value.absent()
+          : Value(viaAdministracao),
+      observacoes: observacoes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(observacoes),
+      criadoEm: Value(criadoEm),
+    );
+  }
+
+  factory TemplateReceituarioTableData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return TemplateReceituarioTableData(
+      id: serializer.fromJson<int>(json['id']),
+      nome: serializer.fromJson<String>(json['nome']),
+      viaAdministracao: serializer.fromJson<String?>(json['viaAdministracao']),
+      observacoes: serializer.fromJson<String?>(json['observacoes']),
+      criadoEm: serializer.fromJson<DateTime>(json['criadoEm']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'nome': serializer.toJson<String>(nome),
+      'viaAdministracao': serializer.toJson<String?>(viaAdministracao),
+      'observacoes': serializer.toJson<String?>(observacoes),
+      'criadoEm': serializer.toJson<DateTime>(criadoEm),
+    };
+  }
+
+  TemplateReceituarioTableData copyWith({
+    int? id,
+    String? nome,
+    Value<String?> viaAdministracao = const Value.absent(),
+    Value<String?> observacoes = const Value.absent(),
+    DateTime? criadoEm,
+  }) => TemplateReceituarioTableData(
+    id: id ?? this.id,
+    nome: nome ?? this.nome,
+    viaAdministracao: viaAdministracao.present
+        ? viaAdministracao.value
+        : this.viaAdministracao,
+    observacoes: observacoes.present ? observacoes.value : this.observacoes,
+    criadoEm: criadoEm ?? this.criadoEm,
+  );
+  TemplateReceituarioTableData copyWithCompanion(
+    TemplateReceituarioTableCompanion data,
+  ) {
+    return TemplateReceituarioTableData(
+      id: data.id.present ? data.id.value : this.id,
+      nome: data.nome.present ? data.nome.value : this.nome,
+      viaAdministracao: data.viaAdministracao.present
+          ? data.viaAdministracao.value
+          : this.viaAdministracao,
+      observacoes: data.observacoes.present
+          ? data.observacoes.value
+          : this.observacoes,
+      criadoEm: data.criadoEm.present ? data.criadoEm.value : this.criadoEm,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TemplateReceituarioTableData(')
+          ..write('id: $id, ')
+          ..write('nome: $nome, ')
+          ..write('viaAdministracao: $viaAdministracao, ')
+          ..write('observacoes: $observacoes, ')
+          ..write('criadoEm: $criadoEm')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, nome, viaAdministracao, observacoes, criadoEm);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is TemplateReceituarioTableData &&
+          other.id == this.id &&
+          other.nome == this.nome &&
+          other.viaAdministracao == this.viaAdministracao &&
+          other.observacoes == this.observacoes &&
+          other.criadoEm == this.criadoEm);
+}
+
+class TemplateReceituarioTableCompanion
+    extends UpdateCompanion<TemplateReceituarioTableData> {
+  final Value<int> id;
+  final Value<String> nome;
+  final Value<String?> viaAdministracao;
+  final Value<String?> observacoes;
+  final Value<DateTime> criadoEm;
+  const TemplateReceituarioTableCompanion({
+    this.id = const Value.absent(),
+    this.nome = const Value.absent(),
+    this.viaAdministracao = const Value.absent(),
+    this.observacoes = const Value.absent(),
+    this.criadoEm = const Value.absent(),
+  });
+  TemplateReceituarioTableCompanion.insert({
+    this.id = const Value.absent(),
+    required String nome,
+    this.viaAdministracao = const Value.absent(),
+    this.observacoes = const Value.absent(),
+    this.criadoEm = const Value.absent(),
+  }) : nome = Value(nome);
+  static Insertable<TemplateReceituarioTableData> custom({
+    Expression<int>? id,
+    Expression<String>? nome,
+    Expression<String>? viaAdministracao,
+    Expression<String>? observacoes,
+    Expression<DateTime>? criadoEm,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (nome != null) 'nome': nome,
+      if (viaAdministracao != null) 'via_administracao': viaAdministracao,
+      if (observacoes != null) 'observacoes': observacoes,
+      if (criadoEm != null) 'criado_em': criadoEm,
+    });
+  }
+
+  TemplateReceituarioTableCompanion copyWith({
+    Value<int>? id,
+    Value<String>? nome,
+    Value<String?>? viaAdministracao,
+    Value<String?>? observacoes,
+    Value<DateTime>? criadoEm,
+  }) {
+    return TemplateReceituarioTableCompanion(
+      id: id ?? this.id,
+      nome: nome ?? this.nome,
+      viaAdministracao: viaAdministracao ?? this.viaAdministracao,
+      observacoes: observacoes ?? this.observacoes,
+      criadoEm: criadoEm ?? this.criadoEm,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (nome.present) {
+      map['nome'] = Variable<String>(nome.value);
+    }
+    if (viaAdministracao.present) {
+      map['via_administracao'] = Variable<String>(viaAdministracao.value);
+    }
+    if (observacoes.present) {
+      map['observacoes'] = Variable<String>(observacoes.value);
+    }
+    if (criadoEm.present) {
+      map['criado_em'] = Variable<DateTime>(criadoEm.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TemplateReceituarioTableCompanion(')
+          ..write('id: $id, ')
+          ..write('nome: $nome, ')
+          ..write('viaAdministracao: $viaAdministracao, ')
+          ..write('observacoes: $observacoes, ')
+          ..write('criadoEm: $criadoEm')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $TemplateReceituarioItemTableTable extends TemplateReceituarioItemTable
+    with
+        TableInfo<
+          $TemplateReceituarioItemTableTable,
+          TemplateReceituarioItemTableData
+        > {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TemplateReceituarioItemTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _templateIdMeta = const VerificationMeta(
+    'templateId',
+  );
+  @override
+  late final GeneratedColumn<int> templateId = GeneratedColumn<int>(
+    'template_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES templates_receituario (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _medicamentoMeta = const VerificationMeta(
+    'medicamento',
+  );
+  @override
+  late final GeneratedColumn<String> medicamento = GeneratedColumn<String>(
+    'medicamento',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _doseMeta = const VerificationMeta('dose');
+  @override
+  late final GeneratedColumn<String> dose = GeneratedColumn<String>(
+    'dose',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _frequenciaMeta = const VerificationMeta(
+    'frequencia',
+  );
+  @override
+  late final GeneratedColumn<String> frequencia = GeneratedColumn<String>(
+    'frequencia',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _duracaoMeta = const VerificationMeta(
+    'duracao',
+  );
+  @override
+  late final GeneratedColumn<String> duracao = GeneratedColumn<String>(
+    'duracao',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _observacoesMeta = const VerificationMeta(
+    'observacoes',
+  );
+  @override
+  late final GeneratedColumn<String> observacoes = GeneratedColumn<String>(
+    'observacoes',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    templateId,
+    medicamento,
+    dose,
+    frequencia,
+    duracao,
+    observacoes,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'templates_receituario_itens';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<TemplateReceituarioItemTableData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('template_id')) {
+      context.handle(
+        _templateIdMeta,
+        templateId.isAcceptableOrUnknown(data['template_id']!, _templateIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_templateIdMeta);
+    }
+    if (data.containsKey('medicamento')) {
+      context.handle(
+        _medicamentoMeta,
+        medicamento.isAcceptableOrUnknown(
+          data['medicamento']!,
+          _medicamentoMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_medicamentoMeta);
+    }
+    if (data.containsKey('dose')) {
+      context.handle(
+        _doseMeta,
+        dose.isAcceptableOrUnknown(data['dose']!, _doseMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_doseMeta);
+    }
+    if (data.containsKey('frequencia')) {
+      context.handle(
+        _frequenciaMeta,
+        frequencia.isAcceptableOrUnknown(data['frequencia']!, _frequenciaMeta),
+      );
+    }
+    if (data.containsKey('duracao')) {
+      context.handle(
+        _duracaoMeta,
+        duracao.isAcceptableOrUnknown(data['duracao']!, _duracaoMeta),
+      );
+    }
+    if (data.containsKey('observacoes')) {
+      context.handle(
+        _observacoesMeta,
+        observacoes.isAcceptableOrUnknown(
+          data['observacoes']!,
+          _observacoesMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  TemplateReceituarioItemTableData map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return TemplateReceituarioItemTableData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      templateId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}template_id'],
+      )!,
+      medicamento: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}medicamento'],
+      )!,
+      dose: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}dose'],
+      )!,
+      frequencia: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}frequencia'],
+      ),
+      duracao: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}duracao'],
+      ),
+      observacoes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}observacoes'],
+      ),
+    );
+  }
+
+  @override
+  $TemplateReceituarioItemTableTable createAlias(String alias) {
+    return $TemplateReceituarioItemTableTable(attachedDatabase, alias);
+  }
+}
+
+class TemplateReceituarioItemTableData extends DataClass
+    implements Insertable<TemplateReceituarioItemTableData> {
+  final int id;
+  final int templateId;
+  final String medicamento;
+  final String dose;
+  final String? frequencia;
+  final String? duracao;
+  final String? observacoes;
+  const TemplateReceituarioItemTableData({
+    required this.id,
+    required this.templateId,
+    required this.medicamento,
+    required this.dose,
+    this.frequencia,
+    this.duracao,
+    this.observacoes,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['template_id'] = Variable<int>(templateId);
+    map['medicamento'] = Variable<String>(medicamento);
+    map['dose'] = Variable<String>(dose);
+    if (!nullToAbsent || frequencia != null) {
+      map['frequencia'] = Variable<String>(frequencia);
+    }
+    if (!nullToAbsent || duracao != null) {
+      map['duracao'] = Variable<String>(duracao);
+    }
+    if (!nullToAbsent || observacoes != null) {
+      map['observacoes'] = Variable<String>(observacoes);
+    }
+    return map;
+  }
+
+  TemplateReceituarioItemTableCompanion toCompanion(bool nullToAbsent) {
+    return TemplateReceituarioItemTableCompanion(
+      id: Value(id),
+      templateId: Value(templateId),
+      medicamento: Value(medicamento),
+      dose: Value(dose),
+      frequencia: frequencia == null && nullToAbsent
+          ? const Value.absent()
+          : Value(frequencia),
+      duracao: duracao == null && nullToAbsent
+          ? const Value.absent()
+          : Value(duracao),
+      observacoes: observacoes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(observacoes),
+    );
+  }
+
+  factory TemplateReceituarioItemTableData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return TemplateReceituarioItemTableData(
+      id: serializer.fromJson<int>(json['id']),
+      templateId: serializer.fromJson<int>(json['templateId']),
+      medicamento: serializer.fromJson<String>(json['medicamento']),
+      dose: serializer.fromJson<String>(json['dose']),
+      frequencia: serializer.fromJson<String?>(json['frequencia']),
+      duracao: serializer.fromJson<String?>(json['duracao']),
+      observacoes: serializer.fromJson<String?>(json['observacoes']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'templateId': serializer.toJson<int>(templateId),
+      'medicamento': serializer.toJson<String>(medicamento),
+      'dose': serializer.toJson<String>(dose),
+      'frequencia': serializer.toJson<String?>(frequencia),
+      'duracao': serializer.toJson<String?>(duracao),
+      'observacoes': serializer.toJson<String?>(observacoes),
+    };
+  }
+
+  TemplateReceituarioItemTableData copyWith({
+    int? id,
+    int? templateId,
+    String? medicamento,
+    String? dose,
+    Value<String?> frequencia = const Value.absent(),
+    Value<String?> duracao = const Value.absent(),
+    Value<String?> observacoes = const Value.absent(),
+  }) => TemplateReceituarioItemTableData(
+    id: id ?? this.id,
+    templateId: templateId ?? this.templateId,
+    medicamento: medicamento ?? this.medicamento,
+    dose: dose ?? this.dose,
+    frequencia: frequencia.present ? frequencia.value : this.frequencia,
+    duracao: duracao.present ? duracao.value : this.duracao,
+    observacoes: observacoes.present ? observacoes.value : this.observacoes,
+  );
+  TemplateReceituarioItemTableData copyWithCompanion(
+    TemplateReceituarioItemTableCompanion data,
+  ) {
+    return TemplateReceituarioItemTableData(
+      id: data.id.present ? data.id.value : this.id,
+      templateId: data.templateId.present
+          ? data.templateId.value
+          : this.templateId,
+      medicamento: data.medicamento.present
+          ? data.medicamento.value
+          : this.medicamento,
+      dose: data.dose.present ? data.dose.value : this.dose,
+      frequencia: data.frequencia.present
+          ? data.frequencia.value
+          : this.frequencia,
+      duracao: data.duracao.present ? data.duracao.value : this.duracao,
+      observacoes: data.observacoes.present
+          ? data.observacoes.value
+          : this.observacoes,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TemplateReceituarioItemTableData(')
+          ..write('id: $id, ')
+          ..write('templateId: $templateId, ')
+          ..write('medicamento: $medicamento, ')
+          ..write('dose: $dose, ')
+          ..write('frequencia: $frequencia, ')
+          ..write('duracao: $duracao, ')
+          ..write('observacoes: $observacoes')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    templateId,
+    medicamento,
+    dose,
+    frequencia,
+    duracao,
+    observacoes,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is TemplateReceituarioItemTableData &&
+          other.id == this.id &&
+          other.templateId == this.templateId &&
+          other.medicamento == this.medicamento &&
+          other.dose == this.dose &&
+          other.frequencia == this.frequencia &&
+          other.duracao == this.duracao &&
+          other.observacoes == this.observacoes);
+}
+
+class TemplateReceituarioItemTableCompanion
+    extends UpdateCompanion<TemplateReceituarioItemTableData> {
+  final Value<int> id;
+  final Value<int> templateId;
+  final Value<String> medicamento;
+  final Value<String> dose;
+  final Value<String?> frequencia;
+  final Value<String?> duracao;
+  final Value<String?> observacoes;
+  const TemplateReceituarioItemTableCompanion({
+    this.id = const Value.absent(),
+    this.templateId = const Value.absent(),
+    this.medicamento = const Value.absent(),
+    this.dose = const Value.absent(),
+    this.frequencia = const Value.absent(),
+    this.duracao = const Value.absent(),
+    this.observacoes = const Value.absent(),
+  });
+  TemplateReceituarioItemTableCompanion.insert({
+    this.id = const Value.absent(),
+    required int templateId,
+    required String medicamento,
+    required String dose,
+    this.frequencia = const Value.absent(),
+    this.duracao = const Value.absent(),
+    this.observacoes = const Value.absent(),
+  }) : templateId = Value(templateId),
+       medicamento = Value(medicamento),
+       dose = Value(dose);
+  static Insertable<TemplateReceituarioItemTableData> custom({
+    Expression<int>? id,
+    Expression<int>? templateId,
+    Expression<String>? medicamento,
+    Expression<String>? dose,
+    Expression<String>? frequencia,
+    Expression<String>? duracao,
+    Expression<String>? observacoes,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (templateId != null) 'template_id': templateId,
+      if (medicamento != null) 'medicamento': medicamento,
+      if (dose != null) 'dose': dose,
+      if (frequencia != null) 'frequencia': frequencia,
+      if (duracao != null) 'duracao': duracao,
+      if (observacoes != null) 'observacoes': observacoes,
+    });
+  }
+
+  TemplateReceituarioItemTableCompanion copyWith({
+    Value<int>? id,
+    Value<int>? templateId,
+    Value<String>? medicamento,
+    Value<String>? dose,
+    Value<String?>? frequencia,
+    Value<String?>? duracao,
+    Value<String?>? observacoes,
+  }) {
+    return TemplateReceituarioItemTableCompanion(
+      id: id ?? this.id,
+      templateId: templateId ?? this.templateId,
+      medicamento: medicamento ?? this.medicamento,
+      dose: dose ?? this.dose,
+      frequencia: frequencia ?? this.frequencia,
+      duracao: duracao ?? this.duracao,
+      observacoes: observacoes ?? this.observacoes,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (templateId.present) {
+      map['template_id'] = Variable<int>(templateId.value);
+    }
+    if (medicamento.present) {
+      map['medicamento'] = Variable<String>(medicamento.value);
+    }
+    if (dose.present) {
+      map['dose'] = Variable<String>(dose.value);
+    }
+    if (frequencia.present) {
+      map['frequencia'] = Variable<String>(frequencia.value);
+    }
+    if (duracao.present) {
+      map['duracao'] = Variable<String>(duracao.value);
+    }
+    if (observacoes.present) {
+      map['observacoes'] = Variable<String>(observacoes.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TemplateReceituarioItemTableCompanion(')
+          ..write('id: $id, ')
+          ..write('templateId: $templateId, ')
+          ..write('medicamento: $medicamento, ')
+          ..write('dose: $dose, ')
+          ..write('frequencia: $frequencia, ')
+          ..write('duracao: $duracao, ')
+          ..write('observacoes: $observacoes')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -3829,6 +6178,16 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   );
   late final $MedicamentosTableTable medicamentosTable =
       $MedicamentosTableTable(this);
+  late final $ExamesTableTable examesTable = $ExamesTableTable(this);
+  late final $ReceituarioTableTable receituarioTable = $ReceituarioTableTable(
+    this,
+  );
+  late final $ReceituarioItemTableTable receituarioItemTable =
+      $ReceituarioItemTableTable(this);
+  late final $TemplateReceituarioTableTable templateReceituarioTable =
+      $TemplateReceituarioTableTable(this);
+  late final $TemplateReceituarioItemTableTable templateReceituarioItemTable =
+      $TemplateReceituarioItemTableTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -3839,6 +6198,11 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     agendamentosTable,
     prontuariosTable,
     medicamentosTable,
+    examesTable,
+    receituarioTable,
+    receituarioItemTable,
+    templateReceituarioTable,
+    templateReceituarioItemTable,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -3869,6 +6233,36 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('prontuarios', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'prontuarios',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('exames', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'prontuarios',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('receituario', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'receituario',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('receituario_itens', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'templates_receituario',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [
+        TableUpdate('templates_receituario_itens', kind: UpdateKind.delete),
+      ],
     ),
   ]);
 }
@@ -5656,6 +8050,8 @@ typedef $$ProntuariosTableTableCreateCompanionBuilder =
       Value<String?> examesSolicitados,
       Value<int?> retornoEmDias,
       Value<String?> observacoes,
+      Value<double?> peso,
+      Value<String?> vacinasAplicadas,
       Value<DateTime> criadoEm,
     });
 typedef $$ProntuariosTableTableUpdateCompanionBuilder =
@@ -5681,6 +8077,8 @@ typedef $$ProntuariosTableTableUpdateCompanionBuilder =
       Value<String?> examesSolicitados,
       Value<int?> retornoEmDias,
       Value<String?> observacoes,
+      Value<double?> peso,
+      Value<String?> vacinasAplicadas,
       Value<DateTime> criadoEm,
     });
 
@@ -5735,6 +8133,50 @@ final class $$ProntuariosTableTableReferences
     if (item == null) return manager;
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<$ExamesTableTable, List<ExamesTableData>>
+  _examesTableRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.examesTable,
+    aliasName: $_aliasNameGenerator(
+      db.prontuariosTable.id,
+      db.examesTable.prontuarioId,
+    ),
+  );
+
+  $$ExamesTableTableProcessedTableManager get examesTableRefs {
+    final manager = $$ExamesTableTableTableManager(
+      $_db,
+      $_db.examesTable,
+    ).filter((f) => f.prontuarioId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_examesTableRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$ReceituarioTableTable, List<ReceituarioTableData>>
+  _receituarioTableRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.receituarioTable,
+    aliasName: $_aliasNameGenerator(
+      db.prontuariosTable.id,
+      db.receituarioTable.prontuarioId,
+    ),
+  );
+
+  $$ReceituarioTableTableProcessedTableManager get receituarioTableRefs {
+    final manager = $$ReceituarioTableTableTableManager(
+      $_db,
+      $_db.receituarioTable,
+    ).filter((f) => f.prontuarioId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _receituarioTableRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
     );
   }
 }
@@ -5843,6 +8285,16 @@ class $$ProntuariosTableTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<double> get peso => $composableBuilder(
+    column: $table.peso,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get vacinasAplicadas => $composableBuilder(
+    column: $table.vacinasAplicadas,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<DateTime> get criadoEm => $composableBuilder(
     column: $table.criadoEm,
     builder: (column) => ColumnFilters(column),
@@ -5892,6 +8344,56 @@ class $$ProntuariosTableTableFilterComposer
           ),
     );
     return composer;
+  }
+
+  Expression<bool> examesTableRefs(
+    Expression<bool> Function($$ExamesTableTableFilterComposer f) f,
+  ) {
+    final $$ExamesTableTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.examesTable,
+      getReferencedColumn: (t) => t.prontuarioId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ExamesTableTableFilterComposer(
+            $db: $db,
+            $table: $db.examesTable,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> receituarioTableRefs(
+    Expression<bool> Function($$ReceituarioTableTableFilterComposer f) f,
+  ) {
+    final $$ReceituarioTableTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.receituarioTable,
+      getReferencedColumn: (t) => t.prontuarioId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ReceituarioTableTableFilterComposer(
+            $db: $db,
+            $table: $db.receituarioTable,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
   }
 }
 
@@ -5996,6 +8498,16 @@ class $$ProntuariosTableTableOrderingComposer
 
   ColumnOrderings<String> get observacoes => $composableBuilder(
     column: $table.observacoes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get peso => $composableBuilder(
+    column: $table.peso,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get vacinasAplicadas => $composableBuilder(
+    column: $table.vacinasAplicadas,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -6145,6 +8657,14 @@ class $$ProntuariosTableTableAnnotationComposer
     builder: (column) => column,
   );
 
+  GeneratedColumn<double> get peso =>
+      $composableBuilder(column: $table.peso, builder: (column) => column);
+
+  GeneratedColumn<String> get vacinasAplicadas => $composableBuilder(
+    column: $table.vacinasAplicadas,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<DateTime> get criadoEm =>
       $composableBuilder(column: $table.criadoEm, builder: (column) => column);
 
@@ -6194,6 +8714,56 @@ class $$ProntuariosTableTableAnnotationComposer
         );
     return composer;
   }
+
+  Expression<T> examesTableRefs<T extends Object>(
+    Expression<T> Function($$ExamesTableTableAnnotationComposer a) f,
+  ) {
+    final $$ExamesTableTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.examesTable,
+      getReferencedColumn: (t) => t.prontuarioId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ExamesTableTableAnnotationComposer(
+            $db: $db,
+            $table: $db.examesTable,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> receituarioTableRefs<T extends Object>(
+    Expression<T> Function($$ReceituarioTableTableAnnotationComposer a) f,
+  ) {
+    final $$ReceituarioTableTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.receituarioTable,
+      getReferencedColumn: (t) => t.prontuarioId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ReceituarioTableTableAnnotationComposer(
+            $db: $db,
+            $table: $db.receituarioTable,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$ProntuariosTableTableTableManager
@@ -6209,7 +8779,12 @@ class $$ProntuariosTableTableTableManager
           $$ProntuariosTableTableUpdateCompanionBuilder,
           (ProntuariosTableData, $$ProntuariosTableTableReferences),
           ProntuariosTableData,
-          PrefetchHooks Function({bool petId, bool agendamentoId})
+          PrefetchHooks Function({
+            bool petId,
+            bool agendamentoId,
+            bool examesTableRefs,
+            bool receituarioTableRefs,
+          })
         > {
   $$ProntuariosTableTableTableManager(
     _$AppDatabase db,
@@ -6247,6 +8822,8 @@ class $$ProntuariosTableTableTableManager
                 Value<String?> examesSolicitados = const Value.absent(),
                 Value<int?> retornoEmDias = const Value.absent(),
                 Value<String?> observacoes = const Value.absent(),
+                Value<double?> peso = const Value.absent(),
+                Value<String?> vacinasAplicadas = const Value.absent(),
                 Value<DateTime> criadoEm = const Value.absent(),
               }) => ProntuariosTableCompanion(
                 id: id,
@@ -6270,6 +8847,8 @@ class $$ProntuariosTableTableTableManager
                 examesSolicitados: examesSolicitados,
                 retornoEmDias: retornoEmDias,
                 observacoes: observacoes,
+                peso: peso,
+                vacinasAplicadas: vacinasAplicadas,
                 criadoEm: criadoEm,
               ),
           createCompanionCallback:
@@ -6295,6 +8874,8 @@ class $$ProntuariosTableTableTableManager
                 Value<String?> examesSolicitados = const Value.absent(),
                 Value<int?> retornoEmDias = const Value.absent(),
                 Value<String?> observacoes = const Value.absent(),
+                Value<double?> peso = const Value.absent(),
+                Value<String?> vacinasAplicadas = const Value.absent(),
                 Value<DateTime> criadoEm = const Value.absent(),
               }) => ProntuariosTableCompanion.insert(
                 id: id,
@@ -6318,6 +8899,8 @@ class $$ProntuariosTableTableTableManager
                 examesSolicitados: examesSolicitados,
                 retornoEmDias: retornoEmDias,
                 observacoes: observacoes,
+                peso: peso,
+                vacinasAplicadas: vacinasAplicadas,
                 criadoEm: criadoEm,
               ),
           withReferenceMapper: (p0) => p0
@@ -6328,64 +8911,116 @@ class $$ProntuariosTableTableTableManager
                 ),
               )
               .toList(),
-          prefetchHooksCallback: ({petId = false, agendamentoId = false}) {
-            return PrefetchHooks(
-              db: db,
-              explicitlyWatchedTables: [],
-              addJoins:
-                  <
-                    T extends TableManagerState<
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic
-                    >
-                  >(state) {
-                    if (petId) {
-                      state =
-                          state.withJoin(
-                                currentTable: table,
-                                currentColumn: table.petId,
-                                referencedTable:
-                                    $$ProntuariosTableTableReferences
-                                        ._petIdTable(db),
-                                referencedColumn:
-                                    $$ProntuariosTableTableReferences
-                                        ._petIdTable(db)
-                                        .id,
-                              )
-                              as T;
-                    }
-                    if (agendamentoId) {
-                      state =
-                          state.withJoin(
-                                currentTable: table,
-                                currentColumn: table.agendamentoId,
-                                referencedTable:
-                                    $$ProntuariosTableTableReferences
-                                        ._agendamentoIdTable(db),
-                                referencedColumn:
-                                    $$ProntuariosTableTableReferences
-                                        ._agendamentoIdTable(db)
-                                        .id,
-                              )
-                              as T;
-                    }
+          prefetchHooksCallback:
+              ({
+                petId = false,
+                agendamentoId = false,
+                examesTableRefs = false,
+                receituarioTableRefs = false,
+              }) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (examesTableRefs) db.examesTable,
+                    if (receituarioTableRefs) db.receituarioTable,
+                  ],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (petId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.petId,
+                                    referencedTable:
+                                        $$ProntuariosTableTableReferences
+                                            ._petIdTable(db),
+                                    referencedColumn:
+                                        $$ProntuariosTableTableReferences
+                                            ._petIdTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
+                        if (agendamentoId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.agendamentoId,
+                                    referencedTable:
+                                        $$ProntuariosTableTableReferences
+                                            ._agendamentoIdTable(db),
+                                    referencedColumn:
+                                        $$ProntuariosTableTableReferences
+                                            ._agendamentoIdTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
 
-                    return state;
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (examesTableRefs)
+                        await $_getPrefetchedData<
+                          ProntuariosTableData,
+                          $ProntuariosTableTable,
+                          ExamesTableData
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ProntuariosTableTableReferences
+                              ._examesTableRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ProntuariosTableTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).examesTableRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.prontuarioId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                      if (receituarioTableRefs)
+                        await $_getPrefetchedData<
+                          ProntuariosTableData,
+                          $ProntuariosTableTable,
+                          ReceituarioTableData
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ProntuariosTableTableReferences
+                              ._receituarioTableRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ProntuariosTableTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).receituarioTableRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.prontuarioId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                    ];
                   },
-              getPrefetchedDataCallback: (items) async {
-                return [];
+                );
               },
-            );
-          },
         ),
       );
 }
@@ -6402,7 +9037,12 @@ typedef $$ProntuariosTableTableProcessedTableManager =
       $$ProntuariosTableTableUpdateCompanionBuilder,
       (ProntuariosTableData, $$ProntuariosTableTableReferences),
       ProntuariosTableData,
-      PrefetchHooks Function({bool petId, bool agendamentoId})
+      PrefetchHooks Function({
+        bool petId,
+        bool agendamentoId,
+        bool examesTableRefs,
+        bool receituarioTableRefs,
+      })
     >;
 typedef $$MedicamentosTableTableCreateCompanionBuilder =
     MedicamentosTableCompanion Function({
@@ -6737,6 +9377,1940 @@ typedef $$MedicamentosTableTableProcessedTableManager =
       MedicamentosTableData,
       PrefetchHooks Function()
     >;
+typedef $$ExamesTableTableCreateCompanionBuilder =
+    ExamesTableCompanion Function({
+      Value<int> id,
+      required int prontuarioId,
+      required String tipo,
+      Value<DateTime?> dataRealizacao,
+      Value<String?> caminhoArquivo,
+      Value<String?> tipoArquivo,
+      Value<String?> observacoes,
+      Value<DateTime> criadoEm,
+    });
+typedef $$ExamesTableTableUpdateCompanionBuilder =
+    ExamesTableCompanion Function({
+      Value<int> id,
+      Value<int> prontuarioId,
+      Value<String> tipo,
+      Value<DateTime?> dataRealizacao,
+      Value<String?> caminhoArquivo,
+      Value<String?> tipoArquivo,
+      Value<String?> observacoes,
+      Value<DateTime> criadoEm,
+    });
+
+final class $$ExamesTableTableReferences
+    extends BaseReferences<_$AppDatabase, $ExamesTableTable, ExamesTableData> {
+  $$ExamesTableTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $ProntuariosTableTable _prontuarioIdTable(_$AppDatabase db) =>
+      db.prontuariosTable.createAlias(
+        $_aliasNameGenerator(
+          db.examesTable.prontuarioId,
+          db.prontuariosTable.id,
+        ),
+      );
+
+  $$ProntuariosTableTableProcessedTableManager get prontuarioId {
+    final $_column = $_itemColumn<int>('prontuario_id')!;
+
+    final manager = $$ProntuariosTableTableTableManager(
+      $_db,
+      $_db.prontuariosTable,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_prontuarioIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$ExamesTableTableFilterComposer
+    extends Composer<_$AppDatabase, $ExamesTableTable> {
+  $$ExamesTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get tipo => $composableBuilder(
+    column: $table.tipo,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get dataRealizacao => $composableBuilder(
+    column: $table.dataRealizacao,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get caminhoArquivo => $composableBuilder(
+    column: $table.caminhoArquivo,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get tipoArquivo => $composableBuilder(
+    column: $table.tipoArquivo,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get observacoes => $composableBuilder(
+    column: $table.observacoes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get criadoEm => $composableBuilder(
+    column: $table.criadoEm,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$ProntuariosTableTableFilterComposer get prontuarioId {
+    final $$ProntuariosTableTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.prontuarioId,
+      referencedTable: $db.prontuariosTable,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProntuariosTableTableFilterComposer(
+            $db: $db,
+            $table: $db.prontuariosTable,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ExamesTableTableOrderingComposer
+    extends Composer<_$AppDatabase, $ExamesTableTable> {
+  $$ExamesTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get tipo => $composableBuilder(
+    column: $table.tipo,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get dataRealizacao => $composableBuilder(
+    column: $table.dataRealizacao,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get caminhoArquivo => $composableBuilder(
+    column: $table.caminhoArquivo,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get tipoArquivo => $composableBuilder(
+    column: $table.tipoArquivo,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get observacoes => $composableBuilder(
+    column: $table.observacoes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get criadoEm => $composableBuilder(
+    column: $table.criadoEm,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$ProntuariosTableTableOrderingComposer get prontuarioId {
+    final $$ProntuariosTableTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.prontuarioId,
+      referencedTable: $db.prontuariosTable,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProntuariosTableTableOrderingComposer(
+            $db: $db,
+            $table: $db.prontuariosTable,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ExamesTableTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ExamesTableTable> {
+  $$ExamesTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get tipo =>
+      $composableBuilder(column: $table.tipo, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get dataRealizacao => $composableBuilder(
+    column: $table.dataRealizacao,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get caminhoArquivo => $composableBuilder(
+    column: $table.caminhoArquivo,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get tipoArquivo => $composableBuilder(
+    column: $table.tipoArquivo,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get observacoes => $composableBuilder(
+    column: $table.observacoes,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get criadoEm =>
+      $composableBuilder(column: $table.criadoEm, builder: (column) => column);
+
+  $$ProntuariosTableTableAnnotationComposer get prontuarioId {
+    final $$ProntuariosTableTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.prontuarioId,
+      referencedTable: $db.prontuariosTable,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProntuariosTableTableAnnotationComposer(
+            $db: $db,
+            $table: $db.prontuariosTable,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ExamesTableTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ExamesTableTable,
+          ExamesTableData,
+          $$ExamesTableTableFilterComposer,
+          $$ExamesTableTableOrderingComposer,
+          $$ExamesTableTableAnnotationComposer,
+          $$ExamesTableTableCreateCompanionBuilder,
+          $$ExamesTableTableUpdateCompanionBuilder,
+          (ExamesTableData, $$ExamesTableTableReferences),
+          ExamesTableData,
+          PrefetchHooks Function({bool prontuarioId})
+        > {
+  $$ExamesTableTableTableManager(_$AppDatabase db, $ExamesTableTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ExamesTableTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ExamesTableTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ExamesTableTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> prontuarioId = const Value.absent(),
+                Value<String> tipo = const Value.absent(),
+                Value<DateTime?> dataRealizacao = const Value.absent(),
+                Value<String?> caminhoArquivo = const Value.absent(),
+                Value<String?> tipoArquivo = const Value.absent(),
+                Value<String?> observacoes = const Value.absent(),
+                Value<DateTime> criadoEm = const Value.absent(),
+              }) => ExamesTableCompanion(
+                id: id,
+                prontuarioId: prontuarioId,
+                tipo: tipo,
+                dataRealizacao: dataRealizacao,
+                caminhoArquivo: caminhoArquivo,
+                tipoArquivo: tipoArquivo,
+                observacoes: observacoes,
+                criadoEm: criadoEm,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int prontuarioId,
+                required String tipo,
+                Value<DateTime?> dataRealizacao = const Value.absent(),
+                Value<String?> caminhoArquivo = const Value.absent(),
+                Value<String?> tipoArquivo = const Value.absent(),
+                Value<String?> observacoes = const Value.absent(),
+                Value<DateTime> criadoEm = const Value.absent(),
+              }) => ExamesTableCompanion.insert(
+                id: id,
+                prontuarioId: prontuarioId,
+                tipo: tipo,
+                dataRealizacao: dataRealizacao,
+                caminhoArquivo: caminhoArquivo,
+                tipoArquivo: tipoArquivo,
+                observacoes: observacoes,
+                criadoEm: criadoEm,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$ExamesTableTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({prontuarioId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (prontuarioId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.prontuarioId,
+                                referencedTable: $$ExamesTableTableReferences
+                                    ._prontuarioIdTable(db),
+                                referencedColumn: $$ExamesTableTableReferences
+                                    ._prontuarioIdTable(db)
+                                    .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$ExamesTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ExamesTableTable,
+      ExamesTableData,
+      $$ExamesTableTableFilterComposer,
+      $$ExamesTableTableOrderingComposer,
+      $$ExamesTableTableAnnotationComposer,
+      $$ExamesTableTableCreateCompanionBuilder,
+      $$ExamesTableTableUpdateCompanionBuilder,
+      (ExamesTableData, $$ExamesTableTableReferences),
+      ExamesTableData,
+      PrefetchHooks Function({bool prontuarioId})
+    >;
+typedef $$ReceituarioTableTableCreateCompanionBuilder =
+    ReceituarioTableCompanion Function({
+      Value<int> id,
+      required int prontuarioId,
+      Value<String?> viaAdministracao,
+      Value<String?> observacoes,
+      Value<DateTime> criadoEm,
+    });
+typedef $$ReceituarioTableTableUpdateCompanionBuilder =
+    ReceituarioTableCompanion Function({
+      Value<int> id,
+      Value<int> prontuarioId,
+      Value<String?> viaAdministracao,
+      Value<String?> observacoes,
+      Value<DateTime> criadoEm,
+    });
+
+final class $$ReceituarioTableTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $ReceituarioTableTable,
+          ReceituarioTableData
+        > {
+  $$ReceituarioTableTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $ProntuariosTableTable _prontuarioIdTable(_$AppDatabase db) =>
+      db.prontuariosTable.createAlias(
+        $_aliasNameGenerator(
+          db.receituarioTable.prontuarioId,
+          db.prontuariosTable.id,
+        ),
+      );
+
+  $$ProntuariosTableTableProcessedTableManager get prontuarioId {
+    final $_column = $_itemColumn<int>('prontuario_id')!;
+
+    final manager = $$ProntuariosTableTableTableManager(
+      $_db,
+      $_db.prontuariosTable,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_prontuarioIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<
+    $ReceituarioItemTableTable,
+    List<ReceituarioItemTableData>
+  >
+  _receituarioItemTableRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.receituarioItemTable,
+        aliasName: $_aliasNameGenerator(
+          db.receituarioTable.id,
+          db.receituarioItemTable.receituarioId,
+        ),
+      );
+
+  $$ReceituarioItemTableTableProcessedTableManager
+  get receituarioItemTableRefs {
+    final manager = $$ReceituarioItemTableTableTableManager(
+      $_db,
+      $_db.receituarioItemTable,
+    ).filter((f) => f.receituarioId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _receituarioItemTableRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$ReceituarioTableTableFilterComposer
+    extends Composer<_$AppDatabase, $ReceituarioTableTable> {
+  $$ReceituarioTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get viaAdministracao => $composableBuilder(
+    column: $table.viaAdministracao,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get observacoes => $composableBuilder(
+    column: $table.observacoes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get criadoEm => $composableBuilder(
+    column: $table.criadoEm,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$ProntuariosTableTableFilterComposer get prontuarioId {
+    final $$ProntuariosTableTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.prontuarioId,
+      referencedTable: $db.prontuariosTable,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProntuariosTableTableFilterComposer(
+            $db: $db,
+            $table: $db.prontuariosTable,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<bool> receituarioItemTableRefs(
+    Expression<bool> Function($$ReceituarioItemTableTableFilterComposer f) f,
+  ) {
+    final $$ReceituarioItemTableTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.receituarioItemTable,
+      getReferencedColumn: (t) => t.receituarioId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ReceituarioItemTableTableFilterComposer(
+            $db: $db,
+            $table: $db.receituarioItemTable,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$ReceituarioTableTableOrderingComposer
+    extends Composer<_$AppDatabase, $ReceituarioTableTable> {
+  $$ReceituarioTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get viaAdministracao => $composableBuilder(
+    column: $table.viaAdministracao,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get observacoes => $composableBuilder(
+    column: $table.observacoes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get criadoEm => $composableBuilder(
+    column: $table.criadoEm,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$ProntuariosTableTableOrderingComposer get prontuarioId {
+    final $$ProntuariosTableTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.prontuarioId,
+      referencedTable: $db.prontuariosTable,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProntuariosTableTableOrderingComposer(
+            $db: $db,
+            $table: $db.prontuariosTable,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ReceituarioTableTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ReceituarioTableTable> {
+  $$ReceituarioTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get viaAdministracao => $composableBuilder(
+    column: $table.viaAdministracao,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get observacoes => $composableBuilder(
+    column: $table.observacoes,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get criadoEm =>
+      $composableBuilder(column: $table.criadoEm, builder: (column) => column);
+
+  $$ProntuariosTableTableAnnotationComposer get prontuarioId {
+    final $$ProntuariosTableTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.prontuarioId,
+      referencedTable: $db.prontuariosTable,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProntuariosTableTableAnnotationComposer(
+            $db: $db,
+            $table: $db.prontuariosTable,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<T> receituarioItemTableRefs<T extends Object>(
+    Expression<T> Function($$ReceituarioItemTableTableAnnotationComposer a) f,
+  ) {
+    final $$ReceituarioItemTableTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.receituarioItemTable,
+          getReferencedColumn: (t) => t.receituarioId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$ReceituarioItemTableTableAnnotationComposer(
+                $db: $db,
+                $table: $db.receituarioItemTable,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+}
+
+class $$ReceituarioTableTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ReceituarioTableTable,
+          ReceituarioTableData,
+          $$ReceituarioTableTableFilterComposer,
+          $$ReceituarioTableTableOrderingComposer,
+          $$ReceituarioTableTableAnnotationComposer,
+          $$ReceituarioTableTableCreateCompanionBuilder,
+          $$ReceituarioTableTableUpdateCompanionBuilder,
+          (ReceituarioTableData, $$ReceituarioTableTableReferences),
+          ReceituarioTableData,
+          PrefetchHooks Function({
+            bool prontuarioId,
+            bool receituarioItemTableRefs,
+          })
+        > {
+  $$ReceituarioTableTableTableManager(
+    _$AppDatabase db,
+    $ReceituarioTableTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ReceituarioTableTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ReceituarioTableTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ReceituarioTableTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> prontuarioId = const Value.absent(),
+                Value<String?> viaAdministracao = const Value.absent(),
+                Value<String?> observacoes = const Value.absent(),
+                Value<DateTime> criadoEm = const Value.absent(),
+              }) => ReceituarioTableCompanion(
+                id: id,
+                prontuarioId: prontuarioId,
+                viaAdministracao: viaAdministracao,
+                observacoes: observacoes,
+                criadoEm: criadoEm,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int prontuarioId,
+                Value<String?> viaAdministracao = const Value.absent(),
+                Value<String?> observacoes = const Value.absent(),
+                Value<DateTime> criadoEm = const Value.absent(),
+              }) => ReceituarioTableCompanion.insert(
+                id: id,
+                prontuarioId: prontuarioId,
+                viaAdministracao: viaAdministracao,
+                observacoes: observacoes,
+                criadoEm: criadoEm,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$ReceituarioTableTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({prontuarioId = false, receituarioItemTableRefs = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (receituarioItemTableRefs) db.receituarioItemTable,
+                  ],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (prontuarioId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.prontuarioId,
+                                    referencedTable:
+                                        $$ReceituarioTableTableReferences
+                                            ._prontuarioIdTable(db),
+                                    referencedColumn:
+                                        $$ReceituarioTableTableReferences
+                                            ._prontuarioIdTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (receituarioItemTableRefs)
+                        await $_getPrefetchedData<
+                          ReceituarioTableData,
+                          $ReceituarioTableTable,
+                          ReceituarioItemTableData
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ReceituarioTableTableReferences
+                              ._receituarioItemTableRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ReceituarioTableTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).receituarioItemTableRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.receituarioId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$ReceituarioTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ReceituarioTableTable,
+      ReceituarioTableData,
+      $$ReceituarioTableTableFilterComposer,
+      $$ReceituarioTableTableOrderingComposer,
+      $$ReceituarioTableTableAnnotationComposer,
+      $$ReceituarioTableTableCreateCompanionBuilder,
+      $$ReceituarioTableTableUpdateCompanionBuilder,
+      (ReceituarioTableData, $$ReceituarioTableTableReferences),
+      ReceituarioTableData,
+      PrefetchHooks Function({bool prontuarioId, bool receituarioItemTableRefs})
+    >;
+typedef $$ReceituarioItemTableTableCreateCompanionBuilder =
+    ReceituarioItemTableCompanion Function({
+      Value<int> id,
+      required int receituarioId,
+      required String medicamento,
+      required String dose,
+      Value<String?> frequencia,
+      Value<String?> duracao,
+      Value<String?> observacoes,
+    });
+typedef $$ReceituarioItemTableTableUpdateCompanionBuilder =
+    ReceituarioItemTableCompanion Function({
+      Value<int> id,
+      Value<int> receituarioId,
+      Value<String> medicamento,
+      Value<String> dose,
+      Value<String?> frequencia,
+      Value<String?> duracao,
+      Value<String?> observacoes,
+    });
+
+final class $$ReceituarioItemTableTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $ReceituarioItemTableTable,
+          ReceituarioItemTableData
+        > {
+  $$ReceituarioItemTableTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $ReceituarioTableTable _receituarioIdTable(_$AppDatabase db) =>
+      db.receituarioTable.createAlias(
+        $_aliasNameGenerator(
+          db.receituarioItemTable.receituarioId,
+          db.receituarioTable.id,
+        ),
+      );
+
+  $$ReceituarioTableTableProcessedTableManager get receituarioId {
+    final $_column = $_itemColumn<int>('receituario_id')!;
+
+    final manager = $$ReceituarioTableTableTableManager(
+      $_db,
+      $_db.receituarioTable,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_receituarioIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$ReceituarioItemTableTableFilterComposer
+    extends Composer<_$AppDatabase, $ReceituarioItemTableTable> {
+  $$ReceituarioItemTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get medicamento => $composableBuilder(
+    column: $table.medicamento,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get dose => $composableBuilder(
+    column: $table.dose,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get frequencia => $composableBuilder(
+    column: $table.frequencia,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get duracao => $composableBuilder(
+    column: $table.duracao,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get observacoes => $composableBuilder(
+    column: $table.observacoes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$ReceituarioTableTableFilterComposer get receituarioId {
+    final $$ReceituarioTableTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.receituarioId,
+      referencedTable: $db.receituarioTable,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ReceituarioTableTableFilterComposer(
+            $db: $db,
+            $table: $db.receituarioTable,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ReceituarioItemTableTableOrderingComposer
+    extends Composer<_$AppDatabase, $ReceituarioItemTableTable> {
+  $$ReceituarioItemTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get medicamento => $composableBuilder(
+    column: $table.medicamento,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get dose => $composableBuilder(
+    column: $table.dose,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get frequencia => $composableBuilder(
+    column: $table.frequencia,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get duracao => $composableBuilder(
+    column: $table.duracao,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get observacoes => $composableBuilder(
+    column: $table.observacoes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$ReceituarioTableTableOrderingComposer get receituarioId {
+    final $$ReceituarioTableTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.receituarioId,
+      referencedTable: $db.receituarioTable,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ReceituarioTableTableOrderingComposer(
+            $db: $db,
+            $table: $db.receituarioTable,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ReceituarioItemTableTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ReceituarioItemTableTable> {
+  $$ReceituarioItemTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get medicamento => $composableBuilder(
+    column: $table.medicamento,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get dose =>
+      $composableBuilder(column: $table.dose, builder: (column) => column);
+
+  GeneratedColumn<String> get frequencia => $composableBuilder(
+    column: $table.frequencia,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get duracao =>
+      $composableBuilder(column: $table.duracao, builder: (column) => column);
+
+  GeneratedColumn<String> get observacoes => $composableBuilder(
+    column: $table.observacoes,
+    builder: (column) => column,
+  );
+
+  $$ReceituarioTableTableAnnotationComposer get receituarioId {
+    final $$ReceituarioTableTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.receituarioId,
+      referencedTable: $db.receituarioTable,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ReceituarioTableTableAnnotationComposer(
+            $db: $db,
+            $table: $db.receituarioTable,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ReceituarioItemTableTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ReceituarioItemTableTable,
+          ReceituarioItemTableData,
+          $$ReceituarioItemTableTableFilterComposer,
+          $$ReceituarioItemTableTableOrderingComposer,
+          $$ReceituarioItemTableTableAnnotationComposer,
+          $$ReceituarioItemTableTableCreateCompanionBuilder,
+          $$ReceituarioItemTableTableUpdateCompanionBuilder,
+          (ReceituarioItemTableData, $$ReceituarioItemTableTableReferences),
+          ReceituarioItemTableData,
+          PrefetchHooks Function({bool receituarioId})
+        > {
+  $$ReceituarioItemTableTableTableManager(
+    _$AppDatabase db,
+    $ReceituarioItemTableTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ReceituarioItemTableTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ReceituarioItemTableTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$ReceituarioItemTableTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> receituarioId = const Value.absent(),
+                Value<String> medicamento = const Value.absent(),
+                Value<String> dose = const Value.absent(),
+                Value<String?> frequencia = const Value.absent(),
+                Value<String?> duracao = const Value.absent(),
+                Value<String?> observacoes = const Value.absent(),
+              }) => ReceituarioItemTableCompanion(
+                id: id,
+                receituarioId: receituarioId,
+                medicamento: medicamento,
+                dose: dose,
+                frequencia: frequencia,
+                duracao: duracao,
+                observacoes: observacoes,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int receituarioId,
+                required String medicamento,
+                required String dose,
+                Value<String?> frequencia = const Value.absent(),
+                Value<String?> duracao = const Value.absent(),
+                Value<String?> observacoes = const Value.absent(),
+              }) => ReceituarioItemTableCompanion.insert(
+                id: id,
+                receituarioId: receituarioId,
+                medicamento: medicamento,
+                dose: dose,
+                frequencia: frequencia,
+                duracao: duracao,
+                observacoes: observacoes,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$ReceituarioItemTableTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({receituarioId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (receituarioId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.receituarioId,
+                                referencedTable:
+                                    $$ReceituarioItemTableTableReferences
+                                        ._receituarioIdTable(db),
+                                referencedColumn:
+                                    $$ReceituarioItemTableTableReferences
+                                        ._receituarioIdTable(db)
+                                        .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$ReceituarioItemTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ReceituarioItemTableTable,
+      ReceituarioItemTableData,
+      $$ReceituarioItemTableTableFilterComposer,
+      $$ReceituarioItemTableTableOrderingComposer,
+      $$ReceituarioItemTableTableAnnotationComposer,
+      $$ReceituarioItemTableTableCreateCompanionBuilder,
+      $$ReceituarioItemTableTableUpdateCompanionBuilder,
+      (ReceituarioItemTableData, $$ReceituarioItemTableTableReferences),
+      ReceituarioItemTableData,
+      PrefetchHooks Function({bool receituarioId})
+    >;
+typedef $$TemplateReceituarioTableTableCreateCompanionBuilder =
+    TemplateReceituarioTableCompanion Function({
+      Value<int> id,
+      required String nome,
+      Value<String?> viaAdministracao,
+      Value<String?> observacoes,
+      Value<DateTime> criadoEm,
+    });
+typedef $$TemplateReceituarioTableTableUpdateCompanionBuilder =
+    TemplateReceituarioTableCompanion Function({
+      Value<int> id,
+      Value<String> nome,
+      Value<String?> viaAdministracao,
+      Value<String?> observacoes,
+      Value<DateTime> criadoEm,
+    });
+
+final class $$TemplateReceituarioTableTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $TemplateReceituarioTableTable,
+          TemplateReceituarioTableData
+        > {
+  $$TemplateReceituarioTableTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static MultiTypedResultKey<
+    $TemplateReceituarioItemTableTable,
+    List<TemplateReceituarioItemTableData>
+  >
+  _templateReceituarioItemTableRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.templateReceituarioItemTable,
+        aliasName: $_aliasNameGenerator(
+          db.templateReceituarioTable.id,
+          db.templateReceituarioItemTable.templateId,
+        ),
+      );
+
+  $$TemplateReceituarioItemTableTableProcessedTableManager
+  get templateReceituarioItemTableRefs {
+    final manager = $$TemplateReceituarioItemTableTableTableManager(
+      $_db,
+      $_db.templateReceituarioItemTable,
+    ).filter((f) => f.templateId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _templateReceituarioItemTableRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$TemplateReceituarioTableTableFilterComposer
+    extends Composer<_$AppDatabase, $TemplateReceituarioTableTable> {
+  $$TemplateReceituarioTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get nome => $composableBuilder(
+    column: $table.nome,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get viaAdministracao => $composableBuilder(
+    column: $table.viaAdministracao,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get observacoes => $composableBuilder(
+    column: $table.observacoes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get criadoEm => $composableBuilder(
+    column: $table.criadoEm,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  Expression<bool> templateReceituarioItemTableRefs(
+    Expression<bool> Function(
+      $$TemplateReceituarioItemTableTableFilterComposer f,
+    )
+    f,
+  ) {
+    final $$TemplateReceituarioItemTableTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.templateReceituarioItemTable,
+          getReferencedColumn: (t) => t.templateId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$TemplateReceituarioItemTableTableFilterComposer(
+                $db: $db,
+                $table: $db.templateReceituarioItemTable,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+}
+
+class $$TemplateReceituarioTableTableOrderingComposer
+    extends Composer<_$AppDatabase, $TemplateReceituarioTableTable> {
+  $$TemplateReceituarioTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get nome => $composableBuilder(
+    column: $table.nome,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get viaAdministracao => $composableBuilder(
+    column: $table.viaAdministracao,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get observacoes => $composableBuilder(
+    column: $table.observacoes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get criadoEm => $composableBuilder(
+    column: $table.criadoEm,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$TemplateReceituarioTableTableAnnotationComposer
+    extends Composer<_$AppDatabase, $TemplateReceituarioTableTable> {
+  $$TemplateReceituarioTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get nome =>
+      $composableBuilder(column: $table.nome, builder: (column) => column);
+
+  GeneratedColumn<String> get viaAdministracao => $composableBuilder(
+    column: $table.viaAdministracao,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get observacoes => $composableBuilder(
+    column: $table.observacoes,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get criadoEm =>
+      $composableBuilder(column: $table.criadoEm, builder: (column) => column);
+
+  Expression<T> templateReceituarioItemTableRefs<T extends Object>(
+    Expression<T> Function(
+      $$TemplateReceituarioItemTableTableAnnotationComposer a,
+    )
+    f,
+  ) {
+    final $$TemplateReceituarioItemTableTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.templateReceituarioItemTable,
+          getReferencedColumn: (t) => t.templateId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$TemplateReceituarioItemTableTableAnnotationComposer(
+                $db: $db,
+                $table: $db.templateReceituarioItemTable,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+}
+
+class $$TemplateReceituarioTableTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $TemplateReceituarioTableTable,
+          TemplateReceituarioTableData,
+          $$TemplateReceituarioTableTableFilterComposer,
+          $$TemplateReceituarioTableTableOrderingComposer,
+          $$TemplateReceituarioTableTableAnnotationComposer,
+          $$TemplateReceituarioTableTableCreateCompanionBuilder,
+          $$TemplateReceituarioTableTableUpdateCompanionBuilder,
+          (
+            TemplateReceituarioTableData,
+            $$TemplateReceituarioTableTableReferences,
+          ),
+          TemplateReceituarioTableData,
+          PrefetchHooks Function({bool templateReceituarioItemTableRefs})
+        > {
+  $$TemplateReceituarioTableTableTableManager(
+    _$AppDatabase db,
+    $TemplateReceituarioTableTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$TemplateReceituarioTableTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$TemplateReceituarioTableTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$TemplateReceituarioTableTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> nome = const Value.absent(),
+                Value<String?> viaAdministracao = const Value.absent(),
+                Value<String?> observacoes = const Value.absent(),
+                Value<DateTime> criadoEm = const Value.absent(),
+              }) => TemplateReceituarioTableCompanion(
+                id: id,
+                nome: nome,
+                viaAdministracao: viaAdministracao,
+                observacoes: observacoes,
+                criadoEm: criadoEm,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String nome,
+                Value<String?> viaAdministracao = const Value.absent(),
+                Value<String?> observacoes = const Value.absent(),
+                Value<DateTime> criadoEm = const Value.absent(),
+              }) => TemplateReceituarioTableCompanion.insert(
+                id: id,
+                nome: nome,
+                viaAdministracao: viaAdministracao,
+                observacoes: observacoes,
+                criadoEm: criadoEm,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$TemplateReceituarioTableTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({templateReceituarioItemTableRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [
+                if (templateReceituarioItemTableRefs)
+                  db.templateReceituarioItemTable,
+              ],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (templateReceituarioItemTableRefs)
+                    await $_getPrefetchedData<
+                      TemplateReceituarioTableData,
+                      $TemplateReceituarioTableTable,
+                      TemplateReceituarioItemTableData
+                    >(
+                      currentTable: table,
+                      referencedTable: $$TemplateReceituarioTableTableReferences
+                          ._templateReceituarioItemTableRefsTable(db),
+                      managerFromTypedResult: (p0) =>
+                          $$TemplateReceituarioTableTableReferences(
+                            db,
+                            table,
+                            p0,
+                          ).templateReceituarioItemTableRefs,
+                      referencedItemsForCurrentItem: (item, referencedItems) =>
+                          referencedItems.where((e) => e.templateId == item.id),
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$TemplateReceituarioTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $TemplateReceituarioTableTable,
+      TemplateReceituarioTableData,
+      $$TemplateReceituarioTableTableFilterComposer,
+      $$TemplateReceituarioTableTableOrderingComposer,
+      $$TemplateReceituarioTableTableAnnotationComposer,
+      $$TemplateReceituarioTableTableCreateCompanionBuilder,
+      $$TemplateReceituarioTableTableUpdateCompanionBuilder,
+      (TemplateReceituarioTableData, $$TemplateReceituarioTableTableReferences),
+      TemplateReceituarioTableData,
+      PrefetchHooks Function({bool templateReceituarioItemTableRefs})
+    >;
+typedef $$TemplateReceituarioItemTableTableCreateCompanionBuilder =
+    TemplateReceituarioItemTableCompanion Function({
+      Value<int> id,
+      required int templateId,
+      required String medicamento,
+      required String dose,
+      Value<String?> frequencia,
+      Value<String?> duracao,
+      Value<String?> observacoes,
+    });
+typedef $$TemplateReceituarioItemTableTableUpdateCompanionBuilder =
+    TemplateReceituarioItemTableCompanion Function({
+      Value<int> id,
+      Value<int> templateId,
+      Value<String> medicamento,
+      Value<String> dose,
+      Value<String?> frequencia,
+      Value<String?> duracao,
+      Value<String?> observacoes,
+    });
+
+final class $$TemplateReceituarioItemTableTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $TemplateReceituarioItemTableTable,
+          TemplateReceituarioItemTableData
+        > {
+  $$TemplateReceituarioItemTableTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $TemplateReceituarioTableTable _templateIdTable(_$AppDatabase db) =>
+      db.templateReceituarioTable.createAlias(
+        $_aliasNameGenerator(
+          db.templateReceituarioItemTable.templateId,
+          db.templateReceituarioTable.id,
+        ),
+      );
+
+  $$TemplateReceituarioTableTableProcessedTableManager get templateId {
+    final $_column = $_itemColumn<int>('template_id')!;
+
+    final manager = $$TemplateReceituarioTableTableTableManager(
+      $_db,
+      $_db.templateReceituarioTable,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_templateIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$TemplateReceituarioItemTableTableFilterComposer
+    extends Composer<_$AppDatabase, $TemplateReceituarioItemTableTable> {
+  $$TemplateReceituarioItemTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get medicamento => $composableBuilder(
+    column: $table.medicamento,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get dose => $composableBuilder(
+    column: $table.dose,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get frequencia => $composableBuilder(
+    column: $table.frequencia,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get duracao => $composableBuilder(
+    column: $table.duracao,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get observacoes => $composableBuilder(
+    column: $table.observacoes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$TemplateReceituarioTableTableFilterComposer get templateId {
+    final $$TemplateReceituarioTableTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.templateId,
+          referencedTable: $db.templateReceituarioTable,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$TemplateReceituarioTableTableFilterComposer(
+                $db: $db,
+                $table: $db.templateReceituarioTable,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+}
+
+class $$TemplateReceituarioItemTableTableOrderingComposer
+    extends Composer<_$AppDatabase, $TemplateReceituarioItemTableTable> {
+  $$TemplateReceituarioItemTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get medicamento => $composableBuilder(
+    column: $table.medicamento,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get dose => $composableBuilder(
+    column: $table.dose,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get frequencia => $composableBuilder(
+    column: $table.frequencia,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get duracao => $composableBuilder(
+    column: $table.duracao,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get observacoes => $composableBuilder(
+    column: $table.observacoes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$TemplateReceituarioTableTableOrderingComposer get templateId {
+    final $$TemplateReceituarioTableTableOrderingComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.templateId,
+          referencedTable: $db.templateReceituarioTable,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$TemplateReceituarioTableTableOrderingComposer(
+                $db: $db,
+                $table: $db.templateReceituarioTable,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+}
+
+class $$TemplateReceituarioItemTableTableAnnotationComposer
+    extends Composer<_$AppDatabase, $TemplateReceituarioItemTableTable> {
+  $$TemplateReceituarioItemTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get medicamento => $composableBuilder(
+    column: $table.medicamento,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get dose =>
+      $composableBuilder(column: $table.dose, builder: (column) => column);
+
+  GeneratedColumn<String> get frequencia => $composableBuilder(
+    column: $table.frequencia,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get duracao =>
+      $composableBuilder(column: $table.duracao, builder: (column) => column);
+
+  GeneratedColumn<String> get observacoes => $composableBuilder(
+    column: $table.observacoes,
+    builder: (column) => column,
+  );
+
+  $$TemplateReceituarioTableTableAnnotationComposer get templateId {
+    final $$TemplateReceituarioTableTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.templateId,
+          referencedTable: $db.templateReceituarioTable,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$TemplateReceituarioTableTableAnnotationComposer(
+                $db: $db,
+                $table: $db.templateReceituarioTable,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+}
+
+class $$TemplateReceituarioItemTableTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $TemplateReceituarioItemTableTable,
+          TemplateReceituarioItemTableData,
+          $$TemplateReceituarioItemTableTableFilterComposer,
+          $$TemplateReceituarioItemTableTableOrderingComposer,
+          $$TemplateReceituarioItemTableTableAnnotationComposer,
+          $$TemplateReceituarioItemTableTableCreateCompanionBuilder,
+          $$TemplateReceituarioItemTableTableUpdateCompanionBuilder,
+          (
+            TemplateReceituarioItemTableData,
+            $$TemplateReceituarioItemTableTableReferences,
+          ),
+          TemplateReceituarioItemTableData,
+          PrefetchHooks Function({bool templateId})
+        > {
+  $$TemplateReceituarioItemTableTableTableManager(
+    _$AppDatabase db,
+    $TemplateReceituarioItemTableTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$TemplateReceituarioItemTableTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$TemplateReceituarioItemTableTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$TemplateReceituarioItemTableTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> templateId = const Value.absent(),
+                Value<String> medicamento = const Value.absent(),
+                Value<String> dose = const Value.absent(),
+                Value<String?> frequencia = const Value.absent(),
+                Value<String?> duracao = const Value.absent(),
+                Value<String?> observacoes = const Value.absent(),
+              }) => TemplateReceituarioItemTableCompanion(
+                id: id,
+                templateId: templateId,
+                medicamento: medicamento,
+                dose: dose,
+                frequencia: frequencia,
+                duracao: duracao,
+                observacoes: observacoes,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int templateId,
+                required String medicamento,
+                required String dose,
+                Value<String?> frequencia = const Value.absent(),
+                Value<String?> duracao = const Value.absent(),
+                Value<String?> observacoes = const Value.absent(),
+              }) => TemplateReceituarioItemTableCompanion.insert(
+                id: id,
+                templateId: templateId,
+                medicamento: medicamento,
+                dose: dose,
+                frequencia: frequencia,
+                duracao: duracao,
+                observacoes: observacoes,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$TemplateReceituarioItemTableTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({templateId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (templateId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.templateId,
+                                referencedTable:
+                                    $$TemplateReceituarioItemTableTableReferences
+                                        ._templateIdTable(db),
+                                referencedColumn:
+                                    $$TemplateReceituarioItemTableTableReferences
+                                        ._templateIdTable(db)
+                                        .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$TemplateReceituarioItemTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $TemplateReceituarioItemTableTable,
+      TemplateReceituarioItemTableData,
+      $$TemplateReceituarioItemTableTableFilterComposer,
+      $$TemplateReceituarioItemTableTableOrderingComposer,
+      $$TemplateReceituarioItemTableTableAnnotationComposer,
+      $$TemplateReceituarioItemTableTableCreateCompanionBuilder,
+      $$TemplateReceituarioItemTableTableUpdateCompanionBuilder,
+      (
+        TemplateReceituarioItemTableData,
+        $$TemplateReceituarioItemTableTableReferences,
+      ),
+      TemplateReceituarioItemTableData,
+      PrefetchHooks Function({bool templateId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -6751,4 +11325,21 @@ class $AppDatabaseManager {
       $$ProntuariosTableTableTableManager(_db, _db.prontuariosTable);
   $$MedicamentosTableTableTableManager get medicamentosTable =>
       $$MedicamentosTableTableTableManager(_db, _db.medicamentosTable);
+  $$ExamesTableTableTableManager get examesTable =>
+      $$ExamesTableTableTableManager(_db, _db.examesTable);
+  $$ReceituarioTableTableTableManager get receituarioTable =>
+      $$ReceituarioTableTableTableManager(_db, _db.receituarioTable);
+  $$ReceituarioItemTableTableTableManager get receituarioItemTable =>
+      $$ReceituarioItemTableTableTableManager(_db, _db.receituarioItemTable);
+  $$TemplateReceituarioTableTableTableManager get templateReceituarioTable =>
+      $$TemplateReceituarioTableTableTableManager(
+        _db,
+        _db.templateReceituarioTable,
+      );
+  $$TemplateReceituarioItemTableTableTableManager
+  get templateReceituarioItemTable =>
+      $$TemplateReceituarioItemTableTableTableManager(
+        _db,
+        _db.templateReceituarioItemTable,
+      );
 }

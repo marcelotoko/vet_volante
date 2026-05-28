@@ -5,10 +5,13 @@ import '../../features/agenda/ui/agendamento_form_screen.dart';
 import '../../features/clientes/ui/cliente_detalhe_screen.dart';
 import '../../features/clientes/ui/cliente_form_screen.dart';
 import '../../features/clientes/ui/clientes_screen.dart';
+import '../../features/configuracoes/ui/configuracoes_screen.dart';
 import '../../features/dosagens/ui/dosagens_screen.dart';
 import '../../features/pets/ui/pet_form_screen.dart';
+import '../../features/prontuario/ui/prontuario_detalhe_screen.dart';
 import '../../features/prontuario/ui/prontuario_form_screen.dart';
 import '../../features/prontuario/ui/prontuario_screen.dart';
+import '../../features/receituario/ui/receituario_form_screen.dart';
 import '../ui/main_shell.dart';
 
 /// Rotas nomeadas do app.
@@ -23,7 +26,10 @@ abstract final class AppRoutes {
   static const petEditar = '/clientes/:clienteId/pets/:petId/editar';
   static const prontuario = '/pets/:petId/prontuario';
   static const prontuarioNovo = '/pets/:petId/prontuario/novo';
+  static const prontuarioDetalhe = '/pets/:petId/prontuario/:prontuarioId';
   static const dosagens = '/dosagens';
+  static const receituario = '/receituario/:prontuarioId/:petId';
+  static const configuracoes = '/configuracoes';
 }
 
 final appRouter = GoRouter(
@@ -96,6 +102,26 @@ final appRouter = GoRouter(
       builder: (context, state) => ProntuarioFormScreen(
         petId: int.parse(state.pathParameters['petId'] ?? '0'),
       ),
+    ),
+    GoRoute(
+      path: AppRoutes.prontuarioDetalhe,
+      builder: (context, state) => ProntuarioDetalheScreen(
+        petId: int.parse(state.pathParameters['petId'] ?? '0'),
+        prontuarioId:
+            int.parse(state.pathParameters['prontuarioId'] ?? '0'),
+      ),
+    ),
+    GoRoute(
+      path: '/receituario/:prontuarioId/:petId',
+      builder: (context, state) => ReceituarioFormScreen(
+        prontuarioId:
+            int.parse(state.pathParameters['prontuarioId'] ?? '0'),
+        petId: int.parse(state.pathParameters['petId'] ?? '0'),
+      ),
+    ),
+    GoRoute(
+      path: '/configuracoes',
+      builder: (context, state) => const ConfiguracoesScreen(),
     ),
   ],
 );

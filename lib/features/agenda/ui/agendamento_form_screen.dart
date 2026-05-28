@@ -151,7 +151,7 @@ class _AgendamentoFormScreenState extends State<AgendamentoFormScreen> {
             // ── Cliente ──────────────────────────────────────────────────
             _SectionTitle('Tutor e Pet'),
             DropdownButtonFormField<ClientesTableData>(
-              value: _clienteSelecionado,
+              initialValue: _clienteSelecionado,
               decoration: const InputDecoration(
                 labelText: 'Tutor',
                 prefixIcon: Icon(Icons.person_outline),
@@ -172,7 +172,7 @@ class _AgendamentoFormScreenState extends State<AgendamentoFormScreen> {
 
             // ── Pet ──────────────────────────────────────────────────────
             DropdownButtonFormField<PetsTableData>(
-              value: _petSelecionado,
+              initialValue: _petSelecionado,
               decoration: InputDecoration(
                 labelText: 'Pet',
                 prefixIcon: const Icon(Icons.pets),

@@ -49,6 +49,16 @@ dependencies:
   freezed_annotation: ^2.4.4
   json_annotation: ^4.9.0
 
+  # File handling
+  file_picker: ^8.1.7
+  open_filex: ^4.3.4
+
+  # Prescription & PDF
+  shared_preferences: ^2.3.5
+  pdf: ^3.11.3
+  printing: ^5.13.2
+  share_plus: ^10.1.4
+
   # Utilities
   intl: ^0.20.2
   uuid: ^4.5.1

@@ -111,7 +111,7 @@ class _PetFormScreenState extends State<PetFormScreen> {
             ),
             const SizedBox(height: 12),
             DropdownButtonFormField<String>(
-              value: _especie,
+              initialValue: _especie,
               decoration: const InputDecoration(labelText: 'Espécie'),
               items: const [
                 DropdownMenuItem(value: 'cao', child: Text('🐕 Cão')),
@@ -135,7 +135,7 @@ class _PetFormScreenState extends State<PetFormScreen> {
             ),
             const SizedBox(height: 12),
             DropdownButtonFormField<String>(
-              value: _sexo,
+              initialValue: _sexo,
               decoration: const InputDecoration(labelText: 'Sexo'),
               items: const [
                 DropdownMenuItem(value: 'M', child: Text('Macho')),
